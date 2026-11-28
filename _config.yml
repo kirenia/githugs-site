@@ -2,3 +2,7 @@ title: githugs
 url: "https://githugs.lol"
 baseurl: ""
 permalink: /:year/:month/:day/:title/
+plugins:
+  - jekyll-feed
+  - jekyll-redirect-from
+  - jekyll-sitemap
