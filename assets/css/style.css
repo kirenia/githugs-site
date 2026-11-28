@@ -1,11 +1,70 @@
-.skip {
-  position: absolute;
-  left: -9999px;
-  top: -9999px;
+:root {
+  color-scheme: dark light;
+
+  --bg: light-dark(#fbf7fb, #22212c);
+  --fg: light-dark(#0c0612, #f8f8f2);
+  --dim: light-dark(#586693, #aaa3cd);
+  --card: light-dark(#ffffff, #2a2836);
+  --edge: light-dark(#7d7a99, #8d86b5);
+  --link: light-dark(#c8006a, #80ffea);
+  --cyan: light-dark(#137186, #80ffea);
+  --pink: light-dark(#a7437a, #ff80bf);
+  --green: light-dark(#197729, #8aff80);
+  --purple: light-dark(#7c4dbd, #9580ff);
+  --orange: light-dark(#935b13, #ffca80);
+  --shadow: light-dark(rgba(0, 0, 0, 0.25), #17161d);
+  --focus: #ffe14d;
+  --focus-ring: #0c0612;
+
+  --font-body: "Fira Sans", system-ui, sans-serif;
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-.skip:focus {
-  position: static;
-  left: auto;
-  top: auto;
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--focus-ring);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+  background: var(--focus);
+  color: var(--focus-ring);
+  padding: 12px 16px;
+  font-weight: 700;
 }
