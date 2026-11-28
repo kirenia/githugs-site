@@ -14,7 +14,7 @@ description: "githugs is Kire Góngora. A free cyberpunk book club, a podcast ab
 <section aria-labelledby="notes-title">
   <h2 id="notes-title">Notes</h2>
   <ul class="entries">
-    {% for post in site.posts %}
+    {% for post in site.posts limit: 3 %}
     <li class="entry">
       <a class="entry-title" href="{{ post.url | relative_url }}"
         >{{ post.title | escape }}</a
