@@ -69,7 +69,7 @@
   --focus: #ffe14d;
   --focus-ring: #0c0612;
 
-  --font-body: "FiraSans", system-ui, sans-serif;
+  --font-body: "Fira Sans", system-ui, sans-serif;
   --font-display: "Unbounded", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -101,6 +101,20 @@ a {
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
 }
 
 :focus-visible {
