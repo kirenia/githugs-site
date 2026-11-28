@@ -1,0 +1,27 @@
+---
+layout: default
+title: TBR
+description: What I'm reading and what's next.
+permalink: /tbr/
+---
+
+<h2>Reading now</h2>
+<p>
+  <strong>{{ site.data.tbr.reading.title }}</strong> by {{
+  site.data.tbr.reading.author }}
+</p>
+
+<h2>Up next</h2>
+<ul>
+  {% for book in site.data.tbr.up_next %}
+  <li><strong>{{ book.title }}</strong> by {{ book.author }}</li>
+  {% endfor %}
+</ul>
+
+<h2>Suggestions</h2>
+<p>
+  Got a book I should read?
+  <a href="mailto:githugs@proton.me?subject=tbr%20suggestion"
+    >Send me a suggestion</a
+  >.
+</p>
