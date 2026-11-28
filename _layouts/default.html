@@ -27,7 +27,6 @@
           <ul>
             <li><a href="/blog/" {% if page.url contains '/blog/' %}aria-current="page"{% endif %}>Blog</a></li>
             <li><a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a></li>
-            <li><a href="/start/" {% if page.url == '/start/' %}aria-current="page"{% endif %}>Start</a></li>
             <li><button type="button" class="theme-toggle" id="theme-toggle">jack out</button></li>
           </ul>
         </nav>
@@ -44,6 +43,11 @@
 
     <footer class="site-footer">
       <p>This is for everyone.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="/tbr/" {% if page.url == '/tbr/' %}aria-current="page"{% endif %}>TBR</a></li>
+        </ul>
+      </nav>
     </footer>
     <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
   </body>

@@ -6,26 +6,28 @@ permalink: /tbr/
 ---
 
 <h2>Reading now</h2>
-{% if site.data.tbr.reading.cover %}<img
-  src="{{ site.data.tbr.reading.cover }}"
-  alt="Cover of {{ site.data.tbr.reading.title }}"
-  width="200"
-  loading="lazy" />{% endif %}
-<p>
-  <strong>{{ site.data.tbr.reading.title }}</strong> by {{
-  site.data.tbr.reading.author }}
-</p>
+<section class="reading-now">
+  {% if site.data.tbr.reading.cover %}<img
+    src="{{ site.data.tbr.reading.cover }}"
+    alt="Cover of {{ site.data.tbr.reading.title }}"
+    width="200"
+    loading="lazy" />{% endif %}
+  <div>
+    <span class="title">{{ site.data.tbr.reading.title }}</span>
+    <span class="author">{{ site.data.tbr.reading.author }}</span>
+  </div>
+</section>
 
 <h2>Up next</h2>
-<ul>
+<ul class="shelf">
   {% for book in site.data.tbr.up_next %}
-  <li>
+  <li class="book">
     {% if book.cover %}<img
       src="{{ book.cover }}"
       alt="Cover of {{ book.title }}"
       width="200"
-      loading="lazy" />{% endif %}<strong>{{ book.title }}</strong> by {{
-    book.author }}
+      loading="lazy" />{% endif %}<span class="title">{{ book.title }}</span>
+    <span class="author">{{ book.author }}</span>
   </li>
   {% endfor %}
 </ul>
