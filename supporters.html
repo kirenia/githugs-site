@@ -15,8 +15,9 @@ title: thank you
       content="The people who back githugs on Patreon." />
     <!-- tells ai crawlers and archivers to stay out -->
     <meta name="robots" content="noai, noimageai, noarchive" />
+    <link rel="icon" type="image/png" href="{{ '/assets/img/stickers/star.png' | relative_url }}" />
     <style>
-      /* the names roll up through the stars. that's it */
+      /* the names sit in a plain list under the stars. that's it */
 
       /* html and body fill the whole screen with no default gaps */
       html,
@@ -25,9 +26,8 @@ title: thank you
         height: 100%;
       }
 
-      /* body is the night sky: dark bg, mono font, no scrolling */
+      /* body is the night sky: dark bg, mono font */
       body {
-        overflow: hidden;
         color: #f8f8f2;
         background: #07060d;
         font:
@@ -40,29 +40,15 @@ title: thank you
         text-align: center;
       }
 
-      /* the names block starts just below the screen (top: 100%) and the roll animation moves it up forever */
+      /* the names block is just a normal block now, with space above and below */
       .credits {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 100%;
-        animation: roll var(--time, 30s) linear infinite;
+        padding: 3rem 0 4rem;
       }
 
-      /* slides the credits up by their own height plus one screen, so they fully leave the top */
-      @keyframes roll {
-        to {
-          transform: translateY(calc(-100% - 100vh));
-        }
-      }
-
-      /* the thank you message stays pinned at the top while names roll past (z-index keeps it above them) */
+      /* the thank you message sits at the top (z-index keeps it above the stars) */
       .thanks {
-        position: fixed;
-        top: 2rem;
-        left: 0;
-        right: 0;
-        padding: 0 1.5rem;
+        position: relative;
+        padding: 2rem 1.5rem 0;
         z-index: 1;
       }
       .thanks h1 {
@@ -77,27 +63,6 @@ title: thank you
         font-size: 0.85rem;
         line-height: 1.5;
         color: #aaa3cd;
-      }
-
-      /* names fade in at the bottom and fade out before they reach the top */
-      /* inset: 10rem 0 0 starts the box below the thank you message, overflow hidden clips the names outside it */
-      .fade {
-        position: fixed;
-        inset: 10rem 0 0;
-        overflow: hidden;
-        /* the mask is the fade: transparent, then solid from 25% to 70%, then transparent again. -webkit- is for safari */
-        -webkit-mask-image: linear-gradient(
-          transparent,
-          #000 25%,
-          #000 70%,
-          transparent
-        );
-        mask-image: linear-gradient(
-          transparent,
-          #000 25%,
-          #000 70%,
-          transparent
-        );
       }
 
       /* plain list with no bullets, spaced out */
@@ -154,25 +119,8 @@ title: thank you
         font-size: 0.8rem;
       }
 
-      /* for people who turned on reduce motion: stop everything moving and let the page scroll normally */
+      /* for people who turned on reduce motion: stop the stars twinkling */
       @media (prefers-reduced-motion: reduce) {
-        body {
-          overflow: auto;
-        }
-        .thanks {
-          position: static;
-          padding-top: 2rem;
-        }
-        .fade {
-          position: static;
-          -webkit-mask-image: none;
-          mask-image: none;
-        }
-        .credits {
-          position: static;
-          padding: 3rem 0 4rem;
-          animation: none;
-        }
         .star {
           animation: none;
           opacity: 0.7;
@@ -183,8 +131,7 @@ title: thank you
   <body>
     <!-- empty box where the js drops the stars. aria-hidden hides it from screen readers since it's decoration -->
     <div class="sky" aria-hidden="true"></div>
-    {%- comment -%} the names come from _data/supporters.yml, same as always.
-    more names, slower roll {%- endcomment %}
+    {%- comment -%} the names come from _data/supporters.yml, same as always {%- endcomment %}
     <header class="thanks">
       <h1>Thank you for supporting my creativity.</h1>
       <p>
@@ -192,23 +139,16 @@ title: thank you
         on, and that means so much.
       </p>
     </header>
-    <div class="fade">
-      <!-- --time sets the roll speed: 2 seconds per name plus 15 seconds, so a longer list rolls slower -->
-      <div
-        class="credits"
-        style="--time: {{ site.data.supporters.size | times: 2 | plus: 15 }}s">
-        <ul>
-          <!-- one li per name in supporters.yml. escape stops weird characters from breaking the html -->
-          {%- for name in site.data.supporters %}
-          <li>{{ name | escape }}</li>
-          {%- endfor %}
-        </ul>
-        <p class="join">
-          <a href="https://www.patreon.com/githugs"
-            >Become a supporter on Patreon</a
-          >
-        </p>
-      </div>
+    <div class="credits">
+      <ul>
+        <!-- one li per name in supporters.yml. escape stops weird characters from breaking the html -->
+        {%- for name in site.data.supporters %}
+        <li>{{ name | escape }}</li>
+        {%- endfor %}
+      </ul>
+      <p class="join">
+        <a href="https://www.patreon.com/githugs">Become a supporter on Patreon</a>
+      </p>
     </div>
     <!-- relative_url adds the baseurl so the link keeps working if the site moves -->
     <a class="back" href="{{ '/about/#support' | relative_url }}">back</a>
