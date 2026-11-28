@@ -1,3 +1,56 @@
+/* all the fonts */
+@font-face {
+  font-family: "Fira Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/assets/fonts/FiraSans/FiraSans-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fira Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/assets/fonts/FiraSans/FiraSans-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fira Sans";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/assets/fonts/FiraSans/FiraSans-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Unbounded";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/assets/fonts/Unbounded/Unbounded-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Unbounded";
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("/assets/fonts/Unbounded/Unbounded-Black.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/assets/fonts/JetBrainsMono/JetBrainsMono-Regular.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/assets/fonts/JetBrainsMono/JetBrainsMono-SemiBold.woff2")
+    format("woff2");
+}
+
 :root {
   color-scheme: dark light;
 
@@ -16,7 +69,7 @@
   --focus: #ffe14d;
   --focus-ring: #0c0612;
 
-  --font-body: "Fira Sans", system-ui, sans-serif;
+  --font-body: "FiraSans", system-ui, sans-serif;
   --font-display: "Unbounded", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
