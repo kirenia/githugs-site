@@ -5,7 +5,6 @@ published: false
 date: 2026-11-22 01:00:00 -0700
 description: "Everything you need to own your corner of the web, from a zero code website to a feed with no algorithm."
 tags: [indieweb, privacy]
-sticker:
 image:
 image_alt: ""
 ---
@@ -58,4 +57,4 @@ This site has [a feed]({{ '/feed.xml' | relative_url }}) too.
 
 [The Apps I Quit and What I Use Now]({% post_url 2026-11-06-moving-away-from-big-tech %}) is the list of apps I switched to, and the [IndieWeb wiki](https://indieweb.org) goes as deep as you want to go.
 
-*This Is for Everyone* by Tim Berners-Lee is the book that started all of this for me. It's in [my Bookshop](https://bookshop.org/shop/githugs).
+_This Is for Everyone_ by Tim Berners-Lee is the book that started all of this for me. It's in [my Bookshop](https://bookshop.org/shop/githugs).

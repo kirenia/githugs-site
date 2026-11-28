@@ -4,7 +4,6 @@ title: "The Apps I Quit and What I Use Now"
 date: 2026-11-06 15:30:00 -0700
 description: "How I've been de-Googling my life since 2024 and some app recs to help you get started."
 tags: [privacy, indieweb]
-sticker:
 image:
 image_alt: ""
 ---
@@ -13,16 +12,16 @@ I deleted Spotify recently, and I want to share with you what app I replaced it 
 
 It's important to note that I am not a purist. I'm a solo mom with two kids, a day job, school, a podcast, and did I mention being a solo mom with two kids? I don't have time to self-host my own email, but all the choices I make are downstream from knowing who owns every room I am in and always knowing where the nearest exit is.
 
-| Was | Now | Why |
-| --- | --- | --- |
-| Gmail | [Proton Mail](https://proton.me/mail) | encrypted, no ads, Tuta is my backup |
-| iCloud Keychain | [Proton Pass](https://proton.me/pass)/[Authenticator](https://proton.me/authenticator) | open source, works everywhere |
-| iCloud and Apple One | [Proton Drive](https://proton.me/drive)/physical storage | files go where I put them and **it holds Live Photos** |
-| Chrome | [Brave](https://brave.com) | ..it isn't Google |
-| Google search | [Brave Search](https://search.brave.com) | boring answer but it works fine |
-| Spotify | [Deezer](https://www.deezer.com) | pays artists and catches AI tracks |
-| Substack | [My own site](/) + [Patreon](https://www.patreon.com/githugs) | one less platform to ask people to join |
-| Twitch | [Discord Go Live](https://discord.com) | Amazon owns Twitch (ew) my people are already in the Discord |
+| Was                  | Now                                                                                    | Why                                                          |
+| -------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Gmail                | [Proton Mail](https://proton.me/mail)                                                  | encrypted, no ads, Tuta is my backup                         |
+| iCloud Keychain      | [Proton Pass](https://proton.me/pass)/[Authenticator](https://proton.me/authenticator) | open source, works everywhere                                |
+| iCloud and Apple One | [Proton Drive](https://proton.me/drive)/physical storage                               | files go where I put them and **it holds Live Photos**       |
+| Chrome               | [Brave](https://brave.com)                                                             | ..it isn't Google                                            |
+| Google search        | [Brave Search](https://search.brave.com)                                               | boring answer but it works fine                              |
+| Spotify              | [Deezer](https://www.deezer.com)                                                       | pays artists and catches AI tracks                           |
+| Substack             | [My own site](/) + [Patreon](https://www.patreon.com/githugs)                          | one less platform to ask people to join                      |
+| Twitch               | [Discord Go Live](https://discord.com)                                                 | Amazon owns Twitch (ew) my people are already in the Discord |
 
 ## My recs
 

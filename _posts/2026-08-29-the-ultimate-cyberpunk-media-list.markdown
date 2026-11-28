@@ -11,13 +11,8 @@ scripts: [reclist]
 redirect_from:
   - /cyberpunk/
 ---
-<p class="subtitle">everything people have told me to read, watch and play</p>
 
-<div class="sticker-stack" aria-hidden="true">
-  {% include sticker.html name="neuromancer" tilt="-8deg" %}
-  {% include sticker.html name="dune" tilt="5deg" %}
-  {% include sticker.html name="irobot" tilt="-3deg" %}
-</div>
+<p class="subtitle">everything people have told me to read, watch and play</p>
 
 Most cyberpunk stories were written before the world they describe existed, and some of it landed uncomfortably close. Here's the running list of cyberpunk including the novels it grew from, the films everyone quotes, and the shows + games that came after.
 

@@ -4,7 +4,6 @@ title: "Cyberdeck Build Guide"
 date: 2026-08-18 10:00:00 -0600
 description: "The base build every cyberdeck here starts from. What to buy, how to flash it, and common troubleshooting steps."
 tags: [cyberdecks]
-sticker: lucky
 redirect_from:
   - /cyberdecks/guide.html
   # the old /scripts/ pages are gone, so their links land here
@@ -67,8 +66,6 @@ The first time, it'll ask if you're sure you want to connect - type `yes`. Then 
 ## 3. Where to go next
 
 {: #next}
-
-{% include sticker.html name="duck" class="sticker--right" %}
 
 You have a working computer on your wifi. What it becomes next is up to the software and the hardware you bolt on, and all of that is better documented by the people who build it than it would be by me.
 

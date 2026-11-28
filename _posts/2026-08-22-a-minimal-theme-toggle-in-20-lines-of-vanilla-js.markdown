@@ -4,7 +4,6 @@ title: "Simple Theme Toggle With Vanilla JS"
 date: 2026-08-22 14:00:00 -0600
 description: "My simple light/dark switch that survives with JavaScript turned off. It's less than 30 lines of vanilla JS. CSS is where the magic happens."
 tags: [code, indieweb]
-sticker: hollywood
 image: /assets/img/posts/theme-toggle.jpg
 image_alt: "A night vision camera shot of a cat glowing bright white against a dark grey room, staring wide eyed at the lens."
 ---
@@ -52,8 +51,6 @@ So a picked theme is an attribute on the root element, and no attribute means "r
 The `:not([data-theme="light"])` does the heavy lifting so the system preference applies unless the user has explicitly asked for light.
 
 ## No Flashbang
-
-{% include sticker.html name="flashbang" class="sticker--right" %}
 
 If you set the theme after the page loads, dark-mode users get a face full of white for one frame. A tiny blocking script in `<head>`, before any CSS fixes that:
 

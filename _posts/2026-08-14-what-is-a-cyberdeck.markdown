@@ -4,7 +4,6 @@ title: "What Is a Cyberdeck"
 date: 2026-08-14 10:00:00 -0600
 description: "Tiny handmade computers that do one thing well. Here's what they are, the kinds people build, and how to build your own."
 tags: [cyberdecks, sci-fi]
-sticker: neuromancer
 redirect_from:
   - /cyberdecks/
 image: /assets/img/posts/what-is-a-cyberdeck.jpg
@@ -16,8 +15,6 @@ A cyberdeck is a small computer you build yourself, so you know exactly what is 
 Modern devices want your attention all the time. A deck flips that around. You give it one job, like writing or music or reading, and it does that job with a glowing terminal and nothing else. No noise or doomscrolling or black box. You built it so it works for you.
 
 ## Types of Cyberdecks
-
-{% include sticker.html name="dune" class="sticker--right" %}
 
 There is no official spec. If you built it and it computes, it counts. Most decks fall into a few loadouts:
 
