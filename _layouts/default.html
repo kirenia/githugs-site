@@ -7,6 +7,9 @@
     <title>
       {% if page.title %}{{ page.title }}{% else %}githugs(lol){% endif %}
     </title>
+    <meta name="description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ site.description | escape }}{% endif %}" />
+<link rel="canonical" href="{{ page.url | absolute_url }}" />
+<meta name="robots" content="noai, noimageai" />
     <link
       rel="stylesheet"
       href="{{ '/assets/css/style.css' | relative_url }}" />

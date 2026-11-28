@@ -2,7 +2,7 @@
 layout: default
 title: About
 permalink: /about/
-description: "Kire Góngora, software engineer, podcast host and book club runner. What I do, questions I get a lot, and where to send mail."
+description: "Kire is a software engineer, scifi book club host, and indie podcast host who loves the open web and good coffee."
 ---
 
 <p class="subtitle">build. break. fix. repeat.</p>
