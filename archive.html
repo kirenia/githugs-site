@@ -1,0 +1,32 @@
+---
+layout: default
+title: Archive
+permalink: /archive/
+---
+
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+<h2>{{ year.name }}</h2>
+<ul class="entries">
+  {% assign months = year.items | group_by_exp: "post", "post.date | date: '%B'"
+  %} {% for month in months %}
+  <li>
+    <h3>{{ month.name }}</h3>
+    <ul>
+      {% for post in month.items %}
+      <li>
+        <a class="entry-title" href="{{ post.url | relative_url }}"
+          >{{ post.title | escape }}</a
+        >
+        <p class="entry-meta">
+          <time datetime="{{ post.date | date_to_xmlschema }}"
+            >{{ post.date | date: "%-d %b %Y" }}</time
+          >
+        </p>
+      </li>
+      {% endfor %}
+    </ul>
+  </li>
+  {% endfor %}
+</ul>
+{% endfor %}
