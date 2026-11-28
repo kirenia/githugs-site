@@ -1,0 +1,40 @@
+// best wrapper alive
+
+(function () {
+  // grab the root element
+  var root = document.documentElement;
+
+  // load saved choice
+  var saved = null;
+  try {
+    saved = localStorage.getItem("theme");
+  } catch (e) {}
+  if (saved) root.setAttribute("data-theme", saved);
+
+  // current theme
+  function current() {
+    return (
+      root.getAttribute("data-theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+    );
+  }
+
+  // wait for the page
+  document.addEventListener("DOMContentLoaded", function () {
+    var btn = document.getElementById("theme-toggle");
+
+    function label() {
+      btn.textContent = current() === "dark" ? "jack out" : "jack in";
+    }
+    label();
+
+    btn.addEventListener("click", function () {
+      var next = current() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+      label();
+    });
+  });
+})();
