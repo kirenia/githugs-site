@@ -6,6 +6,11 @@ permalink: /tbr/
 ---
 
 <h2>Reading now</h2>
+{% if site.data.tbr.reading.cover %}<img
+  src="{{ site.data.tbr.reading.cover }}"
+  alt="Cover of {{ site.data.tbr.reading.title }}"
+  width="200"
+  loading="lazy" />{% endif %}
 <p>
   <strong>{{ site.data.tbr.reading.title }}</strong> by {{
   site.data.tbr.reading.author }}
@@ -14,7 +19,14 @@ permalink: /tbr/
 <h2>Up next</h2>
 <ul>
   {% for book in site.data.tbr.up_next %}
-  <li><strong>{{ book.title }}</strong> by {{ book.author }}</li>
+  <li>
+    {% if book.cover %}<img
+      src="{{ book.cover }}"
+      alt="Cover of {{ book.title }}"
+      width="200"
+      loading="lazy" />{% endif %}<strong>{{ book.title }}</strong> by {{
+    book.author }}
+  </li>
   {% endfor %}
 </ul>
 
@@ -25,3 +37,4 @@ permalink: /tbr/
     >githugs@proton.me</a
   >.
 </p>
+<p>Covers from <a href="https://openlibrary.org">Open Library</a>.</p>

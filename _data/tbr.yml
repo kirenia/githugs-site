@@ -1,9 +1,12 @@
 reading:
   title: Do Androids Dream of Electric Sheep?
   author: Philip K. Dick
+  cover: /assets/img/covers/do-androids-dream.jpg
 
 up_next:
   - title: Snow Crash
     author: Neal Stephenson
+    cover: /assets/img/covers/snow-crash.jpg
   - title: Toothsucker
     author: Kaden Love
+    cover: /assets/img/covers/toothsucker.jpg
