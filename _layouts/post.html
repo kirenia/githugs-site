@@ -1,0 +1,22 @@
+---
+layout: default
+---
+
+<article class="post">
+  <p class="post-meta">
+    <time datetime="{{ page.date | date_to_xmlschema }}"
+      >{{ page.date | date: "%-d %B %Y" }}</time
+    >
+    {% for tag in page.tags %}<a href="/tags/#{{ tag | slugify }}"
+      >#{{ tag }}</a
+    >
+    {% endfor %}
+  </p>
+  {% if page.image %}
+  <figure>
+    <img
+      src="{{ page.image | relative_url }}"
+      alt="{{ page.image_alt | escape }}" />
+  </figure>
+  {% endif %} {{ content }}
+</article>
