@@ -32,18 +32,21 @@ description: "Kire is a software engineer, scifi book club host, and indie podca
 {% assign reading = site.data.tbr.reading %}
 <section class="hue-purple" aria-labelledby="reading-title">
   <h2 id="reading-title">Reading now</h2>
-  <ul
-    class="shelf shelf--now"
-    data-user="githugs"
-    data-shelf="currently-reading"
-    data-limit="1">
-    <li class="book">
-      <span class="no-cover" aria-hidden="true">{{ reading.title }}</span
-      ><span class="title">{{ reading.title }}</span
-      ><span class="author">{{ reading.author }}</span>
-    </li>
-  </ul>
-  <p class="more"><a href="/tbr/">Full Reading List</a></p>
+  <!-- same card as the tbr page: cover on the left, the book on the right, a link along the bottom -->
+  <div class="now-card">
+    <ul
+      class="shelf shelf--now"
+      data-user="githugs"
+      data-shelf="currently-reading"
+      data-limit="1">
+      <li class="book">
+        <span class="no-cover" aria-hidden="true">{{ reading.title }}</span
+        ><span class="title">{{ reading.title }}</span
+        ><span class="author">{{ reading.author }}</span>
+      </li>
+    </ul>
+    <p class="now-club"><a href="/tbr/">See everything on my reading list</a></p>
+  </div>
 </section>
 
 <script src="{{ '/assets/js/tbr.js' | relative_url }}" defer></script>

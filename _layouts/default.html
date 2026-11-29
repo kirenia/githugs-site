@@ -52,43 +52,28 @@
         <p class="footer-quote-by">Tim Berners-Lee, <cite>This Is for Everyone</cite> (2025)</p>
       </blockquote>
 
-      <div class="footer-cols">
-        <!-- where else i post. rel="me" tells mastodon and indieweb tools these accounts are mine -->
-        <nav class="hue-cyan" aria-labelledby="footer-find">
-          <h2 id="footer-find">Find me</h2>
-          <ul>
-            <li><a href="https://bsky.app/profile/githugs.lol" rel="me">Bluesky</a></li>
-            <li><a href="https://github.com/kirenia" rel="me">GitHub</a></li>
-            <li><a href="https://instagram.com/githugs_" rel="me">Instagram</a></li>
-            <li><a href="https://localhostgirl.blog" rel="me">Tumblr</a></li>
-          </ul>
-        </nav>
+      <!-- where else i post -->
+      <nav class="footer-socials" aria-label="githugs on other sites">
+        {% include socials.html %}
+      </nav>
 
-        <!-- the pages the header has no room for -->
-        <nav class="hue-purple" aria-labelledby="footer-pages">
-          <h2 id="footer-pages">Pages</h2>
-          <ul>
-            <li><a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a></li>
-            <li><a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a></li>
-            <li><a href="/archive/" {% if page.url == '/archive/' %}aria-current="page"{% endif %}>Archive</a></li>
-            <li><a href="/tags/" {% if page.url == '/tags/' %}aria-current="page"{% endif %}>Tags</a></li>
-            <li><a href="/tbr/" {% if page.url == '/tbr/' %}aria-current="page"{% endif %}>TBR</a></li>
-            <li><a href="/feed.xml">RSS</a></li>
-          </ul>
-        </nav>
+      <!-- the pages the header has no room for, plus the book club -->
+      <nav class="footer-links" aria-label="More pages">
+        <ul>
+          <li><a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a></li>
+          <li><a href="/archive/" {% if page.url == '/archive/' %}aria-current="page"{% endif %}>Archive</a></li>
+          <li><a href="/tags/" {% if page.url == '/tags/' %}aria-current="page"{% endif %}>Tags</a></li>
+          <li><a href="/tbr/" {% if page.url == '/tbr/' %}aria-current="page"{% endif %}>TBR</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="https://www.patreon.com/githugs">Free book club</a></li>
+        </ul>
+      </nav>
 
-        <!-- the book club -->
-        <div class="footer-club hue-pink">
-          <h2 id="footer-club">Read with us</h2>
-          <ul>
-            <li><a href="https://www.patreon.com/githugs">Free book club on Patreon</a></li>
-          </ul>
-          <p>We read cyberpunk stories and chat about them on Zoom once a month.</p>
-        </div>
-      </div>
-
-      <div class="footer-base">
-        <p>&copy; {{ site.time | date: "%Y" }} Kire G&oacute;ngora, better known as githugs</p>
+      <!-- my webring the old school way, then the copyright, small and quiet -->
+      <div class="footer-copy">
+        <p class="webring">This site is part of the <a href="https://kire.neocities.org/">githugs webring</a>. <span class="webring-hops">[ <a href="https://kire.neocities.org/go.html?from=https://githugs.lol&amp;to=prev">&larr; prev</a> | <a href="https://kire.neocities.org/go.html?to=random">random</a> | <a href="https://kire.neocities.org/go.html?from=https://githugs.lol&amp;to=next">next &rarr;</a> ]</span></p>
+        <p class="copyright">&copy; {{ site.time | date: "%Y" }} Kire G&oacute;ngora, better known as githugs</p>
       </div>
     </footer>
     <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
