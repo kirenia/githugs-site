@@ -139,7 +139,7 @@ title: thank you
         on, and that means so much.
       </p>
     </header>
-    <div class="credits">
+    <main class="credits">
       <ul>
         <!-- one li per name in supporters.yml. escape stops weird characters from breaking the html -->
         {%- for name in site.data.supporters %}
@@ -149,9 +149,11 @@ title: thank you
       <p class="join">
         <a href="https://www.patreon.com/githugs">Become a supporter on Patreon</a>
       </p>
-    </div>
+    </main>
     <!-- relative_url adds the baseurl so the link keeps working if the site moves -->
-    <a class="back" href="{{ '/about/#support' | relative_url }}">back</a>
+    <nav aria-label="Back to the about page">
+      <a class="back" href="{{ '/about/#support' | relative_url }}">back</a>
+    </nav>
     <script>
       {
         // scatter the stars and give each one its own delay and speed

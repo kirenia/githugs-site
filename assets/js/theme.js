@@ -38,3 +38,10 @@
     });
   });
 })();
+
+// code blocks scroll sideways on a phone. tabindex lets keyboard users
+// focus one and scroll it with the arrow keys too
+document.querySelectorAll("pre").forEach(function (pre) {
+  pre.tabIndex = 0;
+  pre.setAttribute("aria-label", "Code example");
+});

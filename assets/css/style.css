@@ -172,6 +172,18 @@ a:hover {
   text-decoration-color: var(--hue, var(--pink));
 }
 
+/* links inside running text get the link color, and a soft highlight when you point at them.
+   class-less links only, so nav, tags and post titles keep their own looks */
+main :is(p, li, td, dd, address) a:not([class]) {
+  color: var(--link);
+  text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent);
+  border-radius: 2px;
+}
+main :is(p, li, td, dd, address) a:not([class]):hover {
+  background-color: color-mix(in srgb, var(--link) 15%, transparent);
+  text-decoration-color: var(--link);
+}
+
 /* headings break into even lines, paragraphs avoid a lonely last word */
 h1,
 h2,
@@ -595,16 +607,17 @@ main > section > h2,
   padding: 1.25rem;
   border: 0;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--hue) 12%, transparent);
+  background: color-mix(in srgb, var(--hue) 8%, transparent);
 }
 .note-pair .note p,
 .note-pair .note address {
   margin: 0;
   font-style: normal;
 }
+/* the label mixes a little text color into its hue so it stays readable on the tint */
 .note-pair .note .note-label {
   margin-bottom: 0.4rem;
-  color: var(--hue);
+  color: color-mix(in srgb, var(--hue) 70%, var(--fg));
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
@@ -786,9 +799,10 @@ main > section > h2,
   gap: 2rem 1.5rem;
   margin-top: 2.25rem;
 }
+/* labels mix a little text color into the hue so they stay readable on the band and the phone cards */
 .footer-cols h2 {
   margin: 0 0 0.5rem;
-  color: var(--hue);
+  color: color-mix(in srgb, var(--hue) 70%, var(--fg));
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
@@ -814,7 +828,7 @@ main > section > h2,
   text-underline-offset: 3px;
 }
 .site-footer .footer-cols a[aria-current="page"] {
-  color: var(--hue);
+  color: color-mix(in srgb, var(--hue) 70%, var(--fg));
 }
 .footer-club p {
   margin: 0.25rem 0 0;
