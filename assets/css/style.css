@@ -836,19 +836,35 @@ main > section > h2,
   margin: 0;
 }
 
-/* phone: find me and pages side by side, the book club across the bottom */
+/* phone: find me, pages and the book club stacked full width */
 @media (max-width: 37.5rem) {
   .site-footer {
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
   }
   .footer-cols {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.75rem 1rem;
+    grid-template-columns: 1fr;
+    gap: 1rem;
     margin-top: 2.25rem;
   }
+  /* each block is its own tinted card, so the groups never blur together.
+     inside, every link is a full width row with a thin line between rows */
+  .footer-cols nav {
+    padding: 1rem 1rem 0.25rem;
+    background: color-mix(in srgb, var(--hue) 10%, transparent);
+    border-radius: 6px;
+  }
+  .footer-cols nav ul {
+    display: block;
+  }
+  .site-footer .footer-cols nav a {
+    width: 100%;
+    min-height: 48px;
+  }
+  .footer-cols nav li + li {
+    border-top: 1px solid var(--line);
+  }
   .footer-club {
-    grid-column: 1 / -1;
     padding: 1rem;
     background: color-mix(in srgb, var(--hue) 10%, transparent);
     border-radius: 6px;
