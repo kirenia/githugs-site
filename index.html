@@ -4,30 +4,32 @@ title: githugs(lol)
 description: "Kire is a software engineer, scifi book club host, and indie podcast host who loves the open web and good coffee."
 ---
 
-<p>
-  I'm Kire, a software engineer mostly known as
-  <a href="https://instagram.com/githugs_">githugs</a> around socials. This is
-  where I keep code and notes and whatever else I'm breaking this week.
-  <a href="/about/">Get to know me better</a>.
-</p>
+<!-- the opening: a small line, then my intro as the headline -->
+<section class="hero" aria-labelledby="home-title">
+  <p class="tagline">code. books. coffee. repeat.</p>
+  <h1 id="home-title">I'm Kire, a software engineer mostly known as <a href="https://instagram.com/githugs_">githugs</a> around socials. This is where I keep code and notes and whatever else I'm learning this week.</h1>
+  <p class="more"><a href="/about/">Get to know me better</a></p>
+</section>
 
-<section aria-labelledby="notes-title">
-  <h2 id="notes-title">Notes</h2>
-  <ul class="entries">
-    {% for post in site.posts limit: 3 %}
-    <li class="entry">
-      <a class="entry-title" href="{{ post.url | relative_url }}"
-        >{{ post.title | escape }}</a
-      >
-      {% if post.description %}
-      <p class="entry-desc">{{ post.description | escape }}</p>
-      {% endif %}
-      <p class="entry-meta">
-        <time datetime="{{ post.date | date_to_xmlschema }}"
-          >{{ post.date | date: "%-d %b %Y" }}</time
-        >
-      </p>
-    </li>
-    {% endfor %}
+<!-- the five newest notes. the first one is the big one -->
+<section class="hue-cyan" aria-labelledby="notes-title">
+  <div class="section-head">
+    <h2 id="notes-title">Notes</h2>
+    <a href="/blog/">All notes</a>
+  </div>
+  <ul class="entries entries--home">
+    {% for post in site.posts limit: 5 %}{% assign n = site.posts.size | minus: forloop.index0 %}{% include entry.html post=post n=n feature=forloop.first %}{% endfor %}
   </ul>
 </section>
+
+<!-- the book i am reading, live from open library (assets/js/tbr.js). the one in _data/tbr.yml is the fallback -->
+{% assign reading = site.data.tbr.reading %}
+<section class="hue-purple" aria-labelledby="reading-title">
+  <h2 id="reading-title">Reading now</h2>
+  <ul class="shelf shelf--now" data-user="githugs" data-shelf="currently-reading" data-limit="1">
+    <li class="book"><span class="no-cover" aria-hidden="true">{{ reading.title }}</span><span class="title">{{ reading.title }}</span><span class="author">{{ reading.author }}</span></li>
+  </ul>
+  <p class="more"><a href="/tbr/">See the whole TBR</a></p>
+</section>
+
+<script src="{{ '/assets/js/tbr.js' | relative_url }}" defer></script>

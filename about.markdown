@@ -15,11 +15,10 @@ My full [work history is on LinkedIn](https://www.linkedin.com/in/kirenia/), if 
 
 Away from the keyboard I host [A (slightly) Better Tomorrow](https://aslightlybetterpod.com/), a podcast about futures worth wanting, and I run a free cyberpunk book club on Patreon. I have two kids, two cats, and a library card I use constantly.
 
-{% if site.bluesky_username %}
-
-<section class="skeet" hidden data-skeet data-skeet-actor="{{ site.bluesky_username }}" aria-label="My latest post on Bluesky"></section>
-
-{% endif %}
+<figure class="quote">
+  <blockquote>&hellip;we can take the web back. It&rsquo;s not too late.</blockquote>
+  <figcaption>Tim Berners-Lee, <cite>This Is for Everyone</cite>, p. 6</figcaption>
+</figure>
 
 <h2 class="section-title" id="faq">Questions I get a lot</h2>
 
@@ -65,10 +64,12 @@ Away from the keyboard I host [A (slightly) Better Tomorrow](https://aslightlybe
 </div>
 
 <div class="note-pair">
-<div class="note">
+<div class="note hue-pink">
+<p class="note-label">Say hi</p>
 <p>Want to build something together, or just say hi? I'm <a href="mailto:githugs@proton.me">githugs@proton.me</a>, and I read everything.</p>
 </div>
-<div class="note note--mail" id="mail">
+<div class="note note--mail hue-purple" id="mail">
+<p class="note-label">Mail</p>
 <address>{% for line in site.data.contact.snail_mail %}{{ line | escape }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</address>
 </div>
 </div>

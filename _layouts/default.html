@@ -26,7 +26,7 @@
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <div class="site-header-inner">
-        <a class="site-name" href="/">githugs(lol)</a>
+        <a class="site-name" href="/">githugs<span>.lol</span></a>
         <nav class="site-nav" aria-label="Main navigation">
           <ul>
             <li><a href="/blog/" {% if page.url contains '/blog/' %}aria-current="page"{% endif %}>Blog</a></li>
@@ -38,7 +38,7 @@
     </header>
 
     <main id="content" tabindex="-1">
-      {% if page.title %}
+      {% if page.title and page.url != '/' %}
       <h1>{{ page.title }}</h1>
       {% endif %} {% if page.description and page.layout == 'post' %}
       <p>{{ page.description }}</p>
@@ -46,12 +46,50 @@
     </main>
 
     <footer class="site-footer">
-      <p>This is for everyone.</p>
-      <nav aria-label="Footer">
-        <ul>
-          <li><a href="/tbr/" {% if page.url == '/tbr/' %}aria-current="page"{% endif %}>TBR</a></li>
-        </ul>
-      </nav>
+      <!-- the line from the book, same one the old site ended on -->
+      <blockquote class="footer-quote">
+        <p>We can restore the web as a tool for collaboration, creativity and compassion across cultural borders.</p>
+        <p class="footer-quote-by">Tim Berners-Lee, <cite>This Is for Everyone</cite> (2025)</p>
+      </blockquote>
+
+      <div class="footer-cols">
+        <!-- where else i post. rel="me" tells mastodon and indieweb tools these accounts are mine -->
+        <nav class="hue-cyan" aria-labelledby="footer-find">
+          <h2 id="footer-find">Find me</h2>
+          <ul>
+            <li><a href="https://bsky.app/profile/githugs.lol" rel="me">Bluesky</a></li>
+            <li><a href="https://github.com/kirenia" rel="me">GitHub</a></li>
+            <li><a href="https://instagram.com/githugs_" rel="me">Instagram</a></li>
+            <li><a href="https://localhostgirl.blog" rel="me">Tumblr</a></li>
+          </ul>
+        </nav>
+
+        <!-- the pages the header has no room for -->
+        <nav class="hue-purple" aria-labelledby="footer-pages">
+          <h2 id="footer-pages">Pages</h2>
+          <ul>
+            <li><a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a></li>
+            <li><a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a></li>
+            <li><a href="/archive/" {% if page.url == '/archive/' %}aria-current="page"{% endif %}>Archive</a></li>
+            <li><a href="/tags/" {% if page.url == '/tags/' %}aria-current="page"{% endif %}>Tags</a></li>
+            <li><a href="/tbr/" {% if page.url == '/tbr/' %}aria-current="page"{% endif %}>TBR</a></li>
+            <li><a href="/feed.xml">RSS</a></li>
+          </ul>
+        </nav>
+
+        <!-- the book club -->
+        <div class="footer-club hue-pink">
+          <h2 id="footer-club">Read with us</h2>
+          <ul>
+            <li><a href="https://www.patreon.com/githugs">Free book club on Patreon</a></li>
+          </ul>
+          <p>We read cyberpunk stories and chat about them on Zoom once a month.</p>
+        </div>
+      </div>
+
+      <div class="footer-base">
+        <p>&copy; {{ site.time | date: "%Y" }} Kire G&oacute;ngora, better known as githugs</p>
+      </div>
     </footer>
     <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
   </body>

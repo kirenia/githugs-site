@@ -1,0 +1,2 @@
+{%- assign hue = site.data.topics[include.name] | default: "pink" -%}
+<a class="tag hue-{{ hue }}" href="{{ '/tags/' | relative_url }}#{{ include.name | slugify }}">#{{ include.name }}</a>

@@ -4,12 +4,11 @@ title: Tags
 permalink: /tags/
 ---
 
-{% assign tags = site.posts | map: "tags" | join: "," | split: "," | uniq | sort
-%}
+{% assign tags = site.posts | map: "tags" | join: "," | split: "," | uniq | sort %}
 
 <ul>
   {% for tag in tags %}
-  <li><a class="tag" href="/tags/#{{ tag | slugify }}">#{{ tag }}</a></li>
+  <li>{% include tag.html name=tag %}</li>
   {% endfor %}
 </ul>
 
