@@ -17,11 +17,11 @@ Work stuff is over at [kirenia.me](https://kirenia.me).
 </figure>
 
 <div class="note-pair">
-<div class="note hue-pink">
+<div class="note">
 <p class="note-label">Say hi</p>
 <p>Want to build something together, or just say hi? I'm <a href="mailto:githugs@proton.me">githugs@proton.me</a>, and I read everything.</p>
 </div>
-<div class="note note--mail hue-purple" id="mail">
+<div class="note" id="mail">
 <p class="note-label">Mail</p>
 <address>{% for line in site.data.contact.snail_mail %}{{ line | escape }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</address>
 </div>

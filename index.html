@@ -4,7 +4,6 @@ title: githugs(lol)
 description: "Kire is a software engineer, scifi book club host, and indie podcast host who loves the open web and good coffee."
 ---
 
-<!-- the newest note, big -->
 {% assign latest = site.posts.first %}
 <a class="feature" href="{{ latest.url | relative_url }}">
   {% if latest.image %}<img src="{{ latest.image | relative_url }}" alt="" />{% endif %}
@@ -13,7 +12,6 @@ description: "Kire is a software engineer, scifi book club host, and indie podca
   <p class="byline">Kire G &middot; <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%-d %b %Y" }}</time></p>
 </a>
 
-<!-- the next few -->
 <ul class="rows">
   {% for post in site.posts offset: 1 limit: 5 %}{% include post-row.html post=post %}{% endfor %}
 </ul>

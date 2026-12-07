@@ -5,19 +5,17 @@ description: "Kire is a software engineer, scifi book club host, and indie podca
 permalink: /tbr/
 ---
 
-<!-- the shelves come from my open library reading log (assets/js/tbr.js). the books from _data/tbr.yml are the fallback, shown without covers -->
+<!-- open library fills these in. _data/tbr.yml is the fallback -->
 {% assign reading = site.data.tbr.reading %}
-<section class="hue-purple section--flush" aria-labelledby="reading-title">
+<section aria-labelledby="reading-title">
   <h2 id="reading-title">Reading now</h2>
-  <div class="now-card">
     <ul class="shelf shelf--now" data-user="githugs" data-shelf="currently-reading">
       <li class="book"><span class="no-cover" aria-hidden="true">{{ reading.title }}</span><span class="title">{{ reading.title }}</span><span class="author">{{ reading.author }}</span></li>
     </ul>
-    <p class="now-club">I'm reading this one with the book club! It's a free cyberpunk book club on <a href="https://www.patreon.com/githugs">Patreon</a>, and we meet once a month on Zoom to talk about the book we picked together. Come read with us.</p>
-  </div>
+    <p>I'm reading this one with the book club! It's a free cyberpunk book club on <a href="https://www.patreon.com/githugs">Patreon</a>, and we meet once a month on Zoom to talk about the book we picked together. Come read with us.</p>
 </section>
 
-<section class="hue-cyan" aria-labelledby="next-title">
+<section aria-labelledby="next-title">
   <h2 id="next-title">Up next</h2>
   <p class="shelf-count"><span data-count="want-to-read">{{ site.data.tbr.up_next | size }}</span> on the pile</p>
   <ul class="shelf" data-user="githugs" data-shelf="want-to-read">
@@ -25,13 +23,12 @@ permalink: /tbr/
   </ul>
 </section>
 
-<!-- no fallback for this one, so it stays hidden until open library answers with books -->
-<section class="hue-green" aria-labelledby="read-title" hidden>
+<section aria-labelledby="read-title" hidden>
   <h2 id="read-title">Read</h2>
   <p class="shelf-count"><span data-count="already-read">0</span> finished</p>
   <ul class="shelf" data-user="githugs" data-shelf="already-read"></ul>
 </section>
 
-<p class="shelf-count shelf-credit">This is my active reading list kept on <a href="https://openlibrary.org/people/githugs/books">Open Library</a>, a free library catalog from the Internet Archive that anyone can use and edit.</p>
+<p class="shelf-count">This is my active reading list kept on <a href="https://openlibrary.org/people/githugs/books">Open Library</a>, a free library catalog from the Internet Archive that anyone can use and edit.</p>
 
 <script src="{{ '/assets/js/tbr.js' | relative_url }}" defer></script>

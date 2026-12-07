@@ -12,7 +12,7 @@
 <meta name="robots" content="noai, noimageai" />
     <link
       rel="stylesheet"
-      href="{{ '/assets/css/style.css' | relative_url }}" />
+      href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
     <link
       rel="preload"
       href="{{ '/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Regular.woff2' | relative_url }}"
@@ -21,7 +21,7 @@
       crossorigin />
       <link rel="icon" type="image/png" href="{{ '/assets/img/stickers/star.png' | relative_url }}" />
       {% feed_meta %}
-    <!-- set the saved theme before the page paints so there is no flash of light -->
+    <!-- no flashbang -->
     <script>
       (function () {
         try {
@@ -37,7 +37,6 @@
     <header class="masthead">
       <button type="button" class="theme-toggle" id="theme-toggle">jack out</button>
       {% if page.url == '/' %}
-      <!-- the home page gets the big masthead: me, the name, one line, two buttons -->
       <img class="avatar" src="{{ '/assets/img/me.jpg' | relative_url }}" alt="" width="64" height="64" />
       <a class="site-name" href="/">githugs<span>.lol</span></a>
       <p class="tagline">{{ site.description }}</p>
@@ -46,7 +45,6 @@
         <a class="btn" href="https://www.patreon.com/githugs">Join the book club</a>
       </div>
       {% else %}
-      <!-- every other page gets the small one -->
       <a class="site-name site-name--small" href="/">githugs<span>.lol</span></a>
       {% endif %}
     </header>
@@ -67,7 +65,6 @@
     </main>
 
     <footer class="site-footer">
-      <!-- the line from the book, same one the old site ended on -->
       <blockquote class="footer-quote">
         <p>We can restore the web as a tool for collaboration, creativity and compassion across cultural borders.</p>
         <p class="footer-quote-by">Tim Berners-Lee, <cite>This Is for Everyone</cite></p>
@@ -84,6 +81,6 @@
       <p class="footer-copy">&copy; {{ site.time | date: "%Y" }} Kire G, better known as GitHugs</p>
       <p class="webring"><a href="https://kire.neocities.org/go.html?from=https://githugs.lol&amp;to=prev" aria-label="previous site">&larr;</a> <a href="https://kire.neocities.org/">githugs webring</a> <a href="https://kire.neocities.org/go.html?from=https://githugs.lol&amp;to=next" aria-label="next site">&rarr;</a></p>
     </footer>
-    <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   </body>
 </html>

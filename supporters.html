@@ -13,20 +13,16 @@ title: thank you
     <meta
       name="description"
       content="The people who back githugs on Patreon." />
-    <!-- tells ai crawlers and archivers to stay out -->
     <meta name="robots" content="noai, noimageai, noarchive" />
     <link rel="icon" type="image/png" href="{{ '/assets/img/stickers/star.png' | relative_url }}" />
     <style>
-      /* the names sit in a plain list under the stars. that's it */
 
-      /* html and body fill the whole screen with no default gaps */
       html,
       body {
         margin: 0;
         height: 100%;
       }
 
-      /* body is the night sky: dark bg, mono font */
       body {
         color: #f1eef8;
         background: #13112a;
@@ -37,12 +33,10 @@ title: thank you
         text-align: center;
       }
 
-      /* the names block is just a normal block now, with space above and below */
       .credits {
         padding: 3rem 0 4rem;
       }
 
-      /* the thank you message sits at the top (z-index keeps it above the stars) */
       .thanks {
         position: relative;
         padding: 2rem 1.5rem 0;
@@ -62,7 +56,6 @@ title: thank you
         color: #bcb6dc;
       }
 
-      /* plain list with no bullets, spaced out */
       .credits ul {
         list-style: none;
         margin: 0;
@@ -72,7 +65,6 @@ title: thank you
         margin: 0 0 1.5rem;
       }
 
-      /* the patreon link at the end of the roll */
       .join {
         margin: 4rem 0 0;
         font-size: 1rem;
@@ -81,15 +73,12 @@ title: thank you
         color: #7fd1ae;
       }
 
-      /* each star twinkles on its own clock */
-      /* the sky covers the screen and ignores clicks so it never blocks the back link */
       .sky {
         position: fixed;
         inset: 0;
         pointer-events: none;
       }
 
-      /* a star is a tiny white dot that fades between dim and bright. --t is its speed and --d is its delay, both set by the js below */
       .star {
         position: absolute;
         width: 2px;
@@ -107,7 +96,6 @@ title: thank you
         }
       }
 
-      /* back link pinned to the bottom left corner */
       .back {
         position: fixed;
         left: 16px;
@@ -116,7 +104,6 @@ title: thank you
         font-size: 0.8rem;
       }
 
-      /* for people who turned on reduce motion: stop the stars twinkling */
       @media (prefers-reduced-motion: reduce) {
         .star {
           animation: none;
@@ -126,9 +113,7 @@ title: thank you
     </style>
   </head>
   <body>
-    <!-- empty box where the js drops the stars. aria-hidden hides it from screen readers since it's decoration -->
     <div class="sky" aria-hidden="true"></div>
-    {%- comment -%} the names come from _data/supporters.yml, same as always {%- endcomment %}
     <header class="thanks">
       <h1>Thank you for supporting my creativity.</h1>
       <p>
@@ -138,7 +123,6 @@ title: thank you
     </header>
     <main class="credits">
       <ul>
-        <!-- one li per name in supporters.yml. escape stops weird characters from breaking the html -->
         {%- for name in site.data.supporters %}
         <li>{{ name | escape }}</li>
         {%- endfor %}
@@ -147,28 +131,20 @@ title: thank you
         <a href="https://www.patreon.com/githugs">Become a supporter on Patreon</a>
       </p>
     </main>
-    <!-- relative_url adds the baseurl so the link keeps working if the site moves -->
     <nav aria-label="Back to the about page">
       <a class="back" href="{{ '/about/#support' | relative_url }}">back</a>
     </nav>
     <script>
       {
-        // scatter the stars and give each one its own delay and speed
-        // grab the sky box from above
         const sky = document.querySelector(".sky");
-        // make 150 stars
         for (let i = 0; i < 150; i++) {
           const star = document.createElement("span");
           star.className = "star";
-          // random spot anywhere on the screen
           star.style.left = Math.random() * 100 + "%";
           star.style.top = Math.random() * 100 + "%";
-          // random negative delay so they don't all start in sync, random speed between 1.5 and 4.5 seconds
           star.style.setProperty("--d", -Math.random() * 4 + "s");
           star.style.setProperty("--t", 1.5 + Math.random() * 3 + "s");
-          // about 1 in 5 stars is a bit bigger
           if (Math.random() < 0.2) star.style.width = star.style.height = "3px";
-          // drop it in the sky
           sky.append(star);
         }
       }

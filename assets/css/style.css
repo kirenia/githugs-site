@@ -1,7 +1,7 @@
 /* githugs.lol
    one column, two fonts that matter, a few colors. that's the whole site */
 
-/* fonts. self hosted so nothing leaves this site */
+/* fonts */
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: italic; font-display: swap; src: url("/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Italic.woff2") format("woff2"); }
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Bold.woff2") format("woff2"); }
@@ -9,7 +9,7 @@
 @font-face { font-family: "Bricolage Grotesque"; font-weight: 800; font-display: swap; src: url("/assets/fonts/BricolageGrotesque/BricolageGrotesque-ExtraBold.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("/assets/fonts/JetBrainsMono/JetBrainsMono-Regular.woff2") format("woff2"); }
 
-/* dracula colors. alucard in light mode and dracula in dark. light-dark picks the first in light mode and the second in dark */
+/* dracula. alucard for light */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#fffbeb, #282a36);
@@ -53,7 +53,7 @@ a:hover { text-decoration-thickness: 2px; }
 .skip-link { position: absolute; left: -999px; }
 .skip-link:focus { left: 1rem; top: 1rem; background: var(--focus); color: var(--bg); padding: 0.5rem 1rem; }
 
-/* headings and section titles get the grotesk. titles that are links stay in the body font */
+/* headings */
 h1, h2, h3, .label, .note-label { font-family: var(--display); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
 h1 { font-size: clamp(2.125rem, 6vw, 2.75rem); margin: 2rem 0 1rem; }
 h2 { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
@@ -65,7 +65,7 @@ p { text-wrap: pretty; }
 code, pre { font-family: var(--mono); font-size: 0.875em; }
 pre { padding: 1rem; overflow-x: auto; background: var(--box); border-radius: 8px; }
 
-/* the quiet small text */
+/* small text */
 .byline { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
 .tag, .entry-meta, .shelf-count, figcaption { font-size: 0.875rem; color: var(--dim); }
 .tag { color: var(--pink); text-decoration: none; margin-right: 0.75rem; }
@@ -79,7 +79,7 @@ pre { padding: 1rem; overflow-x: auto; background: var(--box); border-radius: 8p
 .btn--solid { background: var(--link); border-color: var(--link); color: var(--on-link); }
 .btn--solid:hover { border-color: var(--link); filter: brightness(1.08); }
 
-/* masthead: big and centered on home, just the name everywhere else */
+/* header */
 .masthead { position: relative; text-align: center; padding: 3rem 1.25rem 0; }
 .avatar { display: block; width: 4rem; height: 4rem; border-radius: 50%; margin: 0 auto 1rem; object-fit: cover; }
 .site-name { font: 800 2.25rem/1 var(--display); letter-spacing: -0.02em; color: var(--fg); text-decoration: none; }
@@ -106,13 +106,13 @@ pre { padding: 1rem; overflow-x: auto; background: var(--box); border-radius: 8p
 body:not(.home) .masthead { padding-top: 1.5rem; }
 body:not(.home) .navrow { margin-top: 1rem; }
 
-/* home: the newest note big, then the list */
+/* home */
 .feature { display: block; padding: 2.5rem 0; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; }
 .feature img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 1.25rem; }
 .feature h2 { font-size: clamp(1.625rem, 5vw, 2rem); margin: 0 0 0.5rem; }
 .feature:hover h2, .row:hover .row-title { color: var(--link); }
 
-/* lists of notes: words on the left, picture on the right */
+/* lists */
 .rows, .entries { list-style: none; margin: 0; padding: 0; }
 .row { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; }
 .row img { width: 7rem; height: 7rem; object-fit: cover; border-radius: 6px; }
@@ -131,11 +131,11 @@ body:not(.home) .navrow { margin-top: 1rem; }
 /* posts */
 .post-head h1 { margin: 2rem 0 0.75rem; font-size: clamp(2.125rem, 7vw, 2.75rem); line-height: 1.08; }
 .lede { font-size: 1.3125rem; line-height: 1.45; color: var(--dim); margin: 0 0 1.75rem; }
-.author { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 0; border-block: 1px solid var(--line); margin-bottom: 2rem; font-size: 0.9375rem; }
-.author img { width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; }
-.author p { margin: 0; line-height: 1.4; }
-.author b { display: block; }
-.author span { color: var(--dim); }
+.writer { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 0; border-block: 1px solid var(--line); margin-bottom: 2rem; font-size: 0.9375rem; }
+.writer img { width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; }
+.writer p { margin: 0; line-height: 1.4; }
+.writer b { display: block; }
+.writer span { color: var(--dim); }
 .hero { margin: 0 0 2rem; }
 .hero img { width: 100%; border-radius: 8px; }
 .post-body { font-size: 1.1875rem; line-height: 1.75; }
@@ -151,7 +151,7 @@ body:not(.home) .navrow { margin-top: 1rem; }
 .sub-card h2 { font-size: 1.375rem; margin: 0 0 0.4rem; }
 .sub-card p { color: var(--dim); margin: 0 0 1.25rem; }
 
-/* the tbr shelves */
+/* tbr */
 .shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: 1rem; }
 .book { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.875rem; }
 .book img, .no-cover { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px; }
@@ -159,16 +159,16 @@ body:not(.home) .navrow { margin-top: 1rem; }
 .book .title { font-weight: 700; }
 .book .author { color: var(--dim); }
 
-/* quotes get their own box with a big pink quote mark so they stand apart */
+/* quotes and notes */
 .quote, .footer-quote { position: relative; margin: 2rem 0; padding: 1.5rem 1.5rem 1.25rem 3.5rem; background: var(--box); border-radius: 12px; }
 .quote::before, .footer-quote::before { content: "\201C"; position: absolute; left: 0.75rem; top: 0.25rem; font: 800 3.5rem/1 var(--display); color: var(--pink); }
 .quote blockquote { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.4; }
 .quote figcaption { margin-top: 0.5rem; }
-.note, .callout { padding: 1rem 1.25rem; background: var(--box); border-radius: 8px; margin: 1.5rem 0; }
+.note { padding: 1rem 1.25rem; background: var(--box); border-radius: 8px; margin: 1.5rem 0; }
 table { width: 100%; border-collapse: collapse; font-size: 1rem; }
 th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 
-/* folding bits for the media list */
+/* media list */
 details { border-top: 1px solid var(--line); padding: 0.75rem 0; }
 summary { cursor: pointer; font-weight: 700; }
 summary small { font-size: 0.8125rem; color: var(--dim); margin-left: 0.5rem; }
@@ -177,16 +177,13 @@ summary small { font-size: 0.8125rem; color: var(--dim); margin-left: 0.5rem; }
 .yr, .by, .line-note { font-size: 0.8125rem; color: var(--dim); }
 .line-note { display: block; }
 
-/* about: say hi and mail side by side */
+/* about */
 .note-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 2rem 0; }
 .note-pair .note { margin: 0; }
 .note-label { margin: 0 0 0.5rem; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); }
 address { font-style: normal; }
 
-/* stickers on the about page */
-.sticker { width: 7rem; float: right; margin: 0 0 1rem 1rem; }
-
-/* footer: the quote, socials, links, fine print, then the webring last */
+/* footer */
 .site-footer { border-top: 1px solid var(--line); padding-block: 2.5rem 3rem; text-align: center; font-size: 0.875rem; color: var(--dim); }
 .footer-quote { margin: 0 0 2rem; text-align: left; color: var(--fg); font-size: 1rem; font-weight: 700; line-height: 1.4; }
 .footer-quote p { margin: 0; }
@@ -223,5 +220,5 @@ address { font-style: normal; }
   th:last-child, td:last-child { padding-right: 0; }
 }
 
-/* less motion for people who asked for it */
+/* reduced motion */
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
