@@ -85,7 +85,7 @@ pre { padding: 1rem; overflow-x: auto; background: var(--box); border-radius: 8p
 .site-name { font: 800 2.25rem/1 var(--display); letter-spacing: -0.02em; color: var(--fg); text-decoration: none; }
 .site-name span { color: var(--pink); }
 .site-name--small { font-size: 1.5rem; }
-.tagline { color: var(--dim); max-width: 30rem; margin: 0.75rem auto 1.5rem; font-size: 1.0625rem; }
+.tagline { color: var(--dim); max-width: 26rem; text-wrap: balance; margin: 0.75rem auto 1.5rem; font-size: 1.0625rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
 .theme-toggle {
   position: absolute; top: 1rem; right: 1rem;
