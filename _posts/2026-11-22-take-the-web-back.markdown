@@ -55,6 +55,7 @@ This site has [a feed]({{ '/feed.xml' | relative_url }}) too.
 
 ## Keep going
 
-[The Apps I Quit and What I Use Now]({% post_url 2026-11-06-moving-away-from-big-tech %}) is the list of apps I switched to, and the [IndieWeb wiki](https://indieweb.org) goes as deep as you want to go.
+The [IndieWeb wiki](https://indieweb.org) goes as deep as you want to go.
+{% comment %} back when the apps post is published again: [Apps That Got Worse and What I Use Instead]({% post_url 2026-11-06-moving-away-from-big-tech %}) is the list of apps I switched to, and the [IndieWeb wiki](https://indieweb.org) goes as deep as you want to go. {% endcomment %}
 
 _This Is for Everyone_ by Tim Berners-Lee is the book that started all of this for me. It's in [my Bookshop](https://bookshop.org/shop/githugs).

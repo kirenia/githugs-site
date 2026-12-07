@@ -8,11 +8,11 @@ image: /assets/img/posts/theme-toggle.jpg
 image_alt: "A night vision camera shot of a cat glowing bright white against a dark grey room, staring wide eyed at the lens."
 ---
 
-When you **jack-in** this site goes from paper to terminal (monospace everything, Dracula colors, etc). **Jack-out** and you're in light mode. There's no library behind it's less than 30 lines of vanilla JavaScript and most of the work isn't in the JavaScript at all.
+When you **jack-in** this site goes from paper to terminal (Dracula colors). **Jack-out** and you're in light mode. There's no library behind it. It's less than 30 lines of vanilla JavaScript and most of the work isn't in the JavaScript at all.
 
 ## CSS Is the Magic
 
-Instead of writing a toggle that swaps a milliong things in JS, I just declared the palette once and let CSS pick a side.
+Instead of writing a toggle that swaps a million things in JS, I just declared the palette once and let CSS pick a side.
 
 ```css
 :root {
@@ -37,18 +37,11 @@ The third one is the default and it's the one people forget. If the user hasn't 
 So a picked theme is an attribute on the root element, and no attribute means "ride the system":
 
 ```css
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    /* terminal styles */
-  }
-}
-
-:root[data-theme="dark"] {
-  /* terminal styles */
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 ```
 
-The `:not([data-theme="light"])` does the heavy lifting so the system preference applies unless the user has explicitly asked for light.
+With no attribute, `color-scheme: light dark` stays in charge and the browser follows the system. With one, it locks to whatever the user picked.
 
 ## No Flashbang
 
@@ -110,6 +103,8 @@ function label() {
     on ? "jack out to light mode" : "jack in to the terminal",
   );
 }
+
+label(); // once on load so the button starts out right
 ```
 
 It's a real `<button>` with `aria-pressed`, so it's keyboard reachable and a screen reader announces it as a pressed or unpressed toggle. That's most of the accessibility work right there, and it's free if you use the right element to begin with.
@@ -139,6 +134,6 @@ The site still works without JS. `light-dark()` and `prefers-color-scheme` are p
 
 The test I'd apply to any progressive enhancement is to turn the JavaScript off and see whether you broke the page or only removed a convenience.
 
-So ~six lines in the head, ~thirty in JS, and one CSS function making magic. THere's really nothing to update when a package deprecates something.
+So ~six lines in the head, ~thirty in JS, and one CSS function making magic. There's really nothing to update when a package deprecates something.
 
 Turn it on and off a few times. It's the only interactive thing on this site and it's fun! yayY!

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Blog
+title: Notes
 permalink: /blog/
 ---
 
-<ul class="entries">
-  {% for post in site.posts %}{% assign n = site.posts.size | minus: forloop.index0 %}{% include entry.html post=post n=n %}{% endfor %}
+<ul class="rows">
+  {% for post in site.posts %}{% include post-row.html post=post %}{% endfor %}
 </ul>

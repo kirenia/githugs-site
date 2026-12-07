@@ -24,7 +24,6 @@ You'll need the hardware from the [parts list]({% post_url 2026-08-16-cyberdeck-
 3. [Where to go next](#next)
 
 ## 1. Flash the OS
-
 {: #flash}
 
 Put the operating system on the memory card.
@@ -35,7 +34,7 @@ Grab [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and flash **Ra
 Heads up: flashing **erases the card**, so use a blank one or copy anything off it first.
 </div>
 
-Before you hit write, click the settings gear (the cog icon, sometimes labelled "Edit Settings") and set:
+Before it writes, Imager asks if you want to customise the OS. Say yes and set:
 
 - a **username** - lowercase, no spaces (like `kire`)
 - a **hostname** you'll remember - mine is the deck's name (like `writerdeck`). You'll use this to connect in the next step.
@@ -46,7 +45,6 @@ Before you hit write, click the settings gear (the cog icon, sometimes labelled 
 Setting all this now is why you never have to plug the Pi into a monitor or keyboard to get started.
 
 ## 2. First Boot
-
 {: #first-boot}
 
 Card in, power on, give it a few minutes.
@@ -64,7 +62,6 @@ The first time, it'll ask if you're sure you want to connect - type `yes`. Then 
 </div>
 
 ## 3. Where to go next
-
 {: #next}
 
 You have a working computer on your wifi. What it becomes next is up to the software and the hardware you bolt on, and all of that is better documented by the people who build it than it would be by me.
@@ -75,7 +72,7 @@ You have a working computer on your wifi. What it becomes next is up to the soft
 
 **The soul.** The deck is the hardware, but what it does comes from what you install last. These are other people's projects, with their own install steps and their own source. Read what you are about to run before you run it, that is the whole point of it not being a mystery binary.
 
-- [FocusWriter](https://gottcode.org/focuswriter/) by Graeme Gott, a focused writing app with no cloud in it
+- [FocusWriter](https://gottcode.org/focuswriter/) by Graeme Gott, a focused writing app with no cloud in it. It needs a desktop, so flash Raspberry Pi OS with desktop instead of Lite for this one
 - **focusdeck** - coming soon
 - **stellardeck** - coming soon
 

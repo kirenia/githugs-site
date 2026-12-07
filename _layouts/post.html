@@ -3,17 +3,27 @@ layout: default
 ---
 
 <article class="post">
-  <p class="post-meta">
-    <time datetime="{{ page.date | date_to_xmlschema }}"
-      >{{ page.date | date: "%-d %B %Y" }}</time
-    >
-    {% for tag in page.tags %}{% include tag.html name=tag %}{% endfor %}
-  </p>
+  <header class="post-head">
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+    {% assign words = content | strip_html | number_of_words %}{% assign mins = words | divided_by: 200 | at_least: 1 %}
+    <div class="author">
+      <img src="{{ '/assets/img/me.jpg' | relative_url }}" alt="" width="40" height="40" />
+      <p><b>Kire G</b><span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %b %Y" }}</time> &middot; {{ mins }} min read</span></p>
+    </div>
+  </header>
   {% if page.image %}
-  <figure>
+  <figure class="hero">
     <img
       src="{{ page.image | relative_url }}"
       alt="{{ page.image_alt | escape }}" />
   </figure>
-  {% endif %} {{ content }}
+  {% endif %}
+  <div class="post-body">{{ content }}</div>
+  {% if page.tags.size > 0 %}<p class="tags">{% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}</p>{% endif %}
+  <aside class="sub-card" aria-labelledby="sub-title">
+    <h2 id="sub-title">Get new notes without an algorithm</h2>
+    <p>Paste githugs.lol/feed.xml into any RSS reader. No email, no tracking, no account.</p>
+    <a class="btn btn--solid" href="/feed.xml">Follow by RSS</a>
+  </aside>
 </article>

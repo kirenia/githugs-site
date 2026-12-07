@@ -1,1132 +1,227 @@
-/* ==========================================================================
+/* githugs.lol
+   one column, two fonts that matter, a few colors. that's the whole site */
 
-   ##  GITHUGS.LOL STYLESHEET  ##
+/* fonts. self hosted so nothing leaves this site */
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: italic; font-display: swap; src: url("/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-style: italic; font-display: swap; src: url("/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-BoldItalic.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 800; font-display: swap; src: url("/assets/fonts/BricolageGrotesque/BricolageGrotesque-ExtraBold.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("/assets/fonts/JetBrainsMono/JetBrainsMono-Regular.woff2") format("woff2"); }
 
-   sections, in order:
-   1 fonts   2 tokens   3 base   4 shared pieces   5 header   6 home page
-   7 posts   8 tbr   9 footer   10 stickers   11 accessibility
-   ========================================================================== */
-
-
-/* ==========================================================================
-   1. FONTS
-   self-hosted, so no request ever leaves this site
-   ========================================================================== */
-
-@font-face {
-  font-family: "Fira Sans";
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url("/assets/fonts/FiraSans/FiraSans-Regular.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Fira Sans";
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-  src: url("/assets/fonts/FiraSans/FiraSans-Medium.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Fira Sans";
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  src: url("/assets/fonts/FiraSans/FiraSans-Bold.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Unbounded";
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  src: url("/assets/fonts/Unbounded/Unbounded-Bold.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Unbounded";
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-  src: url("/assets/fonts/Unbounded/Unbounded-Black.woff2") format("woff2");
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url("/assets/fonts/JetBrainsMono/JetBrainsMono-Regular.woff2")
-    format("woff2");
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  src: url("/assets/fonts/JetBrainsMono/JetBrainsMono-SemiBold.woff2")
-    format("woff2");
-}
-
-/* ==========================================================================
-   2. TOKENS
-   every color, size and font lives here. change a value once and the whole
-   site follows. light-dark() picks the first value in light mode and the
-   second in dark mode. dark is dracula, light is the same hues on paper
-   ========================================================================== */
-
+/* dracula colors. alucard in light mode and dracula in dark. light-dark picks the first in light mode and the second in dark */
 :root {
-  color-scheme: dark light;
-
-  /* page colors */
-  --bg: light-dark(#f6f3ee, #22212c);
-  --fg: light-dark(#14111a, #f8f8f2);
-  --dim: light-dark(#5e5968, #aaa3cd);
-  --line: light-dark(rgba(20, 17, 26, 0.14), rgba(248, 248, 242, 0.16));
-  --soft: light-dark(rgba(20, 17, 26, 0.05), rgba(248, 248, 242, 0.06));
-  --band: light-dark(#ece7df, #1b1a23);
-  --shadow: light-dark(rgba(0, 0, 0, 0.25), #17161d);
-
-  /* the accent hues. tags, numbers and section rules pick one of these */
-  --cyan: light-dark(#137186, #80ffea);
-  --pink: light-dark(#a7437a, #ff80bf);
-  --green: light-dark(#197729, #8aff80);
-  --purple: light-dark(#7c4dbd, #9580ff);
-  --orange: light-dark(#935b13, #ffca80);
-  --yellow: light-dark(#746903, #ffff80);
-  --link: light-dark(#c8006a, #ff80bf);
-
-  /* the focus ring */
-  --focus: #ffe14d;
-  --focus-ring: #0c0612;
-
-  /* fonts */
-  --font-body: "Fira Sans", system-ui, sans-serif;
-  --font-display: "Unbounded", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
-  /* sizes */
-  --text-sm: 0.8125rem;
-  --text-md: 1.0625rem;
-  --text-lg: 1.5rem;
-  --measure: 47.5rem;
-  --gutter: clamp(1.25rem, 5vw, 2rem);
-  --section-gap: 5.5rem;
+  color-scheme: light dark;
+  --bg: light-dark(#fffbeb, #282a36);
+  --fg: light-dark(#1f1f1f, #f8f8f2);
+  --dim: light-dark(#6c664b, #a6accd);
+  --line: light-dark(#e6e1cf, #383a4a);
+  --box: light-dark(#f6f1dc, #2f3241);
+  --link: light-dark(#644ac9, #bd93f9);
+  --on-link: light-dark(#fffbeb, #282a36);
+  --pink: light-dark(#a3144d, #ff79c6);
+  --focus: light-dark(#846e15, #f1fa8c);
+  --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --width: 42rem;
 }
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
 
-[data-theme="dark"] {
-  color-scheme: dark;
-}
-[data-theme="light"] {
-  color-scheme: light;
-}
-
-/* the accent hues as classes. a class sets --hue and whatever it is on uses it */
-.hue-purple { --hue: var(--purple); }
-.hue-pink { --hue: var(--pink); }
-.hue-cyan { --hue: var(--cyan); }
-.hue-green { --hue: var(--green); }
-.hue-orange { --hue: var(--orange); }
-.hue-yellow { --hue: var(--yellow); }
-
-
-/* ==========================================================================
-   3. BASE
-   the plain tags: page, links, headings, code, focus
-   ========================================================================== */
-
-/* jumping to a spot on the page glides, unless the person asked for less motion */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
+/* the page */
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-body);
-  font-size: 1.125rem;
-  line-height: 1.6;
+  font: 1.125rem/1.65 var(--body);
+  -webkit-font-smoothing: antialiased;
 }
-
-/* border-box so the padding counts inside --measure and the page is never wider than it */
-main,
-.site-header-inner {
+main, .site-footer {
   box-sizing: border-box;
-  max-width: var(--measure);
-  margin: 0 auto;
+  max-width: var(--width);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
-main {
-  padding: 0 var(--gutter) 6rem;
-}
+main { padding-block: 1rem 4rem; }
+img { max-width: 100%; height: auto; }
 
-/* links are the text color with a thin underline. pointing at one thickens it and colors the line */
-a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
-  transition: text-decoration-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
-}
-a:hover {
-  text-decoration-thickness: 3px;
-  text-decoration-color: var(--hue, var(--pink));
-}
+/* links */
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: 1rem; background: var(--focus); color: var(--bg); padding: 0.5rem 1rem; }
 
-/* links inside running text get the link color, and a soft highlight when you point at them.
-   class-less links only, so nav, tags and post titles keep their own looks */
-main :is(p, li, td, dd, address) a:not([class]) {
-  color: var(--link);
-  text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent);
-  border-radius: 2px;
-}
-main :is(p, li, td, dd, address) a:not([class]):hover {
-  background-color: color-mix(in srgb, var(--link) 15%, transparent);
-  text-decoration-color: var(--link);
-}
+/* headings and section titles get the grotesk. titles that are links stay in the body font */
+h1, h2, h3, .label, .note-label { font-family: var(--display); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.125rem, 6vw, 2.75rem); margin: 2rem 0 1rem; }
+h2 { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+.row-title, .entry-title { font-family: var(--body); font-weight: 700; letter-spacing: 0; }
+p { text-wrap: pretty; }
 
-/* headings break into even lines, paragraphs avoid a lonely last word */
-h1,
-h2,
-h3 {
-  line-height: 1.2;
-  text-wrap: balance;
-}
-p {
-  text-wrap: pretty;
-}
+/* code */
+code, pre { font-family: var(--mono); font-size: 0.875em; }
+pre { padding: 1rem; overflow-x: auto; background: var(--box); border-radius: 8px; }
 
-/* a page title: medium weight, not shouting */
-h1 {
-  margin: 4rem 0 1.5rem;
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-h2 {
-  margin: 3rem 0 1rem;
-  font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-h3 {
-  margin: 2rem 0 0.75rem;
-  font-size: 1.2rem;
-  font-weight: 700;
-}
+/* the quiet small text */
+.byline { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
+.tag, .entry-meta, .shelf-count, figcaption { font-size: 0.875rem; color: var(--dim); }
+.tag { color: var(--pink); text-decoration: none; margin-right: 0.75rem; }
+.entry-meta { margin: 0.25rem 0 0; }
+.tag-list { display: flex; flex-wrap: wrap; gap: 0.25rem 0; list-style: none; padding: 0; }
+.label { margin: 2.5rem 0 0.5rem; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); }
 
-code,
-pre,
-kbd {
-  font-family: var(--font-mono);
-}
-/* a long line of code scrolls inside its own box, so the page never scrolls sideways */
-pre {
-  max-width: 100%;
-  padding: 1rem;
-  overflow-x: auto;
-  background: var(--soft);
-  font-size: var(--text-sm);
-}
+/* buttons */
+.btn { display: inline-block; font: 700 0.9375rem var(--body); border-radius: 8px; padding: 0.6rem 1.1rem; border: 1px solid var(--line); color: var(--fg); text-decoration: none; }
+.btn:hover { border-color: var(--fg); }
+.btn--solid { background: var(--link); border-color: var(--link); color: var(--on-link); }
+.btn--solid:hover { border-color: var(--link); filter: brightness(1.08); }
 
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 6px var(--focus-ring);
-}
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-}
-.skip-link:focus {
-  left: 8px;
-  top: 8px;
-  z-index: 20;
-  background: var(--focus);
-  color: var(--focus-ring);
-  padding: 12px 16px;
-  font-weight: 700;
-}
-
-
-/* ==========================================================================
-   4. SHARED PIECES
-   things used in more than one place. write the look once here and the
-   sections below only change what is different
-   ========================================================================== */
-
-/* SMALL MONO: dates, tags, captions, the footer. one look for all the quiet text */
-.tagline,
-.entry-n,
-.entry-meta,
-.post-meta,
-.shelf-count,
-.section-head a,
-.quote figcaption,
-.footer-quote-by,
-.site-footer {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-}
-.entry-meta,
-.post-meta,
-.shelf-count,
-.section-head a,
-.quote figcaption,
-.footer-quote-by,
-.site-footer {
+/* masthead: big and centered on home, just the name everywhere else */
+.masthead { position: relative; text-align: center; padding: 3rem 1.25rem 0; }
+.avatar { display: block; width: 4rem; height: 4rem; border-radius: 50%; margin: 0 auto 1rem; object-fit: cover; }
+.site-name { font: 800 2.25rem/1 var(--display); letter-spacing: -0.02em; color: var(--fg); text-decoration: none; }
+.site-name span { color: var(--pink); }
+.site-name--small { font-size: 1.5rem; }
+.tagline { color: var(--dim); max-width: 30rem; margin: 0.75rem auto 1.5rem; font-size: 1.0625rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.theme-toggle {
+  position: absolute; top: 1rem; right: 1rem;
+  font: 0.8125rem var(--body);
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: none;
   color: var(--dim);
-}
-
-/* A SECTION: a thin colored rule on top, then a small caps label. --hue picks the color */
-main > section:not(.hero) {
-  margin-top: var(--section-gap);
-  padding-top: 1.25rem;
-  border-top: 2px solid var(--hue, var(--fg));
-}
-/* a section right under the page title doesn't need a rule on top */
-main > section.section--flush {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-}
-main > section > h2,
-.section-head h2 {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-/* a label with a link on the far side, like "notes ... all notes" */
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.section-head a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-}
-
-/* a tag: mono, bold, in its hue. 24px tall so it is easy to hit */
-.tag {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  color: var(--hue, var(--link));
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  text-decoration-color: transparent;
-}
-
-/* a row of small things: tags and dates, footer links. wraps on a phone */
-.entry-meta,
-.post-meta,
-.site-nav ul,
-.site-footer ul {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 1rem;
-}
-
-/* lists that are only layout have no bullets */
-.site-nav ul,
-.site-footer ul,
-.entries,
-.shelf {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* a quote: a big pink curly quote mark on top, the words a little bigger.
-   only the page quote gets the mark, the footer one stays quiet */
-.quote,
-.footer-quote {
-  margin: 0;
-}
-.quote::before {
-  content: "\201C";
-  display: block;
-  height: 2.25rem;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 4.5rem;
-  line-height: 1;
-  color: var(--pink);
-}
-
-
-/* ==========================================================================
-   5. HEADER
-   no bar. the name on the left, a small caps nav on the right
-   ========================================================================== */
-
-.site-header-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem 1.5rem;
-  padding: 1.5rem var(--gutter) 0;
-}
-
-/* the name is the only place the heavy display font shows up */
-.site-name {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  text-decoration: none;
-}
-.site-name span {
-  color: var(--purple);
-}
-
-/* every link and button up here is 44px tall */
-.site-name,
-.site-nav a,
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-.site-nav a,
-.theme-toggle {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.site-nav ul {
-  gap: 0 0.25rem;
-}
-.site-nav a {
-  padding: 0 0.625rem;
-}
-.site-nav a[aria-current="page"] {
-  font-weight: 600;
-  text-decoration-thickness: 3px;
-  text-decoration-color: var(--purple);
-}
-
-/* jack in / jack out: a thin purple outline that fills when you point at it */
-.theme-toggle {
-  margin-left: 0.5rem;
-  padding: 0 0.9rem;
-  border: 1px solid var(--purple);
-  background: transparent;
-  color: var(--purple);
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.12s ease, color 0.12s ease;
-}
-.theme-toggle:hover {
-  background: var(--purple);
-  color: var(--bg);
-}
-
-
-/* ==========================================================================
-   6. HOME PAGE AND NOTE LISTS
-   the opening statement, then the list of notes (also used on /blog/)
-   ========================================================================== */
-
-/* the hero: a small green line, then my intro as the headline */
-.hero {
-  padding: clamp(3.5rem, 12vw, 6.5rem) 0 clamp(3.5rem, 10vw, 5.5rem);
-}
-.tagline {
-  margin: 0 0 1.75rem;
-  color: var(--green);
-  font-size: 0.875rem;
-}
-.hero h1 {
-  margin: 0;
-  font-size: clamp(1.75rem, 4.6vw, 2.75rem);
-  line-height: 1.22;
-}
-.hero h1 a {
-  color: var(--link);
-}
-/* a single link on its own line, like "get to know me better" */
-.more {
-  margin: 1.75rem 0 0;
-}
-
-/* a note: number, title, then tags and date on the far side. the description goes under the title */
-.entry {
-  position: relative;
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) auto;
-  gap: 0.25rem 1.25rem;
-  align-items: baseline;
-  margin-inline: -0.75rem;
-  padding: 1.25rem 0.75rem;
-  border-bottom: 1px solid var(--line);
-  transition: background-color 0.15s ease;
-}
-.entry:hover,
-.entry:focus-within {
-  background: color-mix(in srgb, var(--hue, var(--purple)) 12%, transparent);
-}
-.entry-n {
-  color: var(--hue);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-.entry-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.25;
-  text-decoration-color: transparent;
-}
-/* the title's ::after covers the row, so clicking anywhere on the row opens the note */
-.entry .entry-title::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.entry:hover .entry-title {
-  text-decoration-thickness: 2px;
-  text-decoration-color: var(--hue, var(--pink));
-}
-/* tags sit above that cover so they are still their own links */
-.entry .tag {
-  position: relative;
-  z-index: 1;
-}
-.entry-meta {
-  margin: 0;
-  white-space: nowrap;
-}
-.entry-desc {
-  grid-column: 2;
-  margin: 0;
-  color: var(--dim);
-  font-size: var(--text-md);
-  line-height: 1.5;
-}
-
-/* on the home page the newest note is bigger and keeps its description. the older ones are one line */
-.entry--feature .entry-title {
-  font-size: 1.625rem;
-}
-.entries--home .entry:not(.entry--feature) .entry-desc {
-  display: none;
-}
-
-/* on a phone a note stacks: number, title, description, then tags and date */
-@media (max-width: 40rem) {
-  .entry {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .entry-desc {
-    grid-column: 1;
-  }
-  .entry-meta {
-    order: 1;
-    margin-top: 0.25rem;
-    white-space: normal;
-  }
-}
-
-/* archive and tags pages: plain lists of titles */
-.entries ul {
-  padding-left: 0;
-  list-style: none;
-}
-.entries ul li {
-  margin-bottom: 0.9rem;
-}
-.entries ul .entry-meta {
-  margin-top: 0.1rem;
-}
-
-
-/* ==========================================================================
-   7. POSTS AND PROSE
-   a single post page, plus the bits the About page uses
-   ========================================================================== */
-
-.post-meta {
-  margin: 0 0 1.5rem;
-}
-.post figure {
-  margin: 0 0 2rem;
-}
-
-/* the quote on the About page */
-.quote {
-  margin-block: 2.5rem;
-}
-.quote blockquote {
-  margin: 0;
-  font-size: clamp(1.35rem, 3.5vw, 1.75rem);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-.quote figcaption {
-  margin-top: 0.75rem;
-}
-
-/* about: the small line under the title */
-.subtitle {
-  margin: -0.75rem 0 2rem;
-  color: var(--green);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-}
-
-/* about: questions that open and close */
-.faq__item {
-  border-bottom: 1px solid var(--line);
-}
-.faq__item summary {
-  padding: 0.9rem 0;
-  font-weight: 700;
   cursor: pointer;
 }
-.faq__item summary:hover {
-  color: var(--link);
+.theme-toggle:hover { color: var(--fg); border-color: var(--fg); }
+.navrow { border-bottom: 1px solid var(--line); margin-top: 2rem; }
+.navrow ul { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 2rem; list-style: none; padding: 0 1.25rem; margin: 0; }
+.navrow a { display: block; padding: 0.9rem 0; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--dim); text-decoration: none; font-weight: 700; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.navrow a[aria-current="page"], .navrow a:hover { color: var(--fg); border-color: var(--fg); }
+.home .navrow { margin-top: 2.25rem; }
+body:not(.home) .masthead { padding-top: 1.5rem; }
+body:not(.home) .navrow { margin-top: 1rem; }
+
+/* home: the newest note big, then the list */
+.feature { display: block; padding: 2.5rem 0; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; }
+.feature img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 1.25rem; }
+.feature h2 { font-size: clamp(1.625rem, 5vw, 2rem); margin: 0 0 0.5rem; }
+.feature:hover h2, .row:hover .row-title { color: var(--link); }
+
+/* lists of notes: words on the left, picture on the right */
+.rows, .entries { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; }
+.row img { width: 7rem; height: 7rem; object-fit: cover; border-radius: 6px; }
+.row-title { margin: 0 0 0.3rem; font-size: 1.25rem; line-height: 1.3; }
+.row-desc { margin: 0; color: var(--dim); font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.feature .row-desc { font-size: 1.0625rem; -webkit-line-clamp: 3; }
+.more { text-align: center; font-weight: 700; margin: 2rem 0 0; }
+.more a { text-decoration: none; }
+.entries > li { padding: 0.75rem 0; border-top: 1px solid var(--line); }
+.entries ul { list-style: none; padding: 0; }
+.entries ul li { margin: 0 0 0.75rem; }
+.entries h3 { margin: 0.25rem 0 0.75rem; }
+.entry-title { color: var(--fg); text-decoration: none; }
+.entry-title:hover { color: var(--link); }
+
+/* posts */
+.post-head h1 { margin: 2rem 0 0.75rem; font-size: clamp(2.125rem, 7vw, 2.75rem); line-height: 1.08; }
+.lede { font-size: 1.3125rem; line-height: 1.45; color: var(--dim); margin: 0 0 1.75rem; }
+.author { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 0; border-block: 1px solid var(--line); margin-bottom: 2rem; font-size: 0.9375rem; }
+.author img { width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; }
+.author p { margin: 0; line-height: 1.4; }
+.author b { display: block; }
+.author span { color: var(--dim); }
+.hero { margin: 0 0 2rem; }
+.hero img { width: 100%; border-radius: 8px; }
+.post-body { font-size: 1.1875rem; line-height: 1.75; }
+.post-body h2 { font-size: 1.625rem; }
+.post-body li { margin: 0.4rem 0; }
+.post-body figure { margin: 1.5rem 0; }
+.post-body img { border-radius: 8px; }
+.post-body blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--pink); font-size: 1.25rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2.5rem 0 0; }
+.tags a { font-size: 0.875rem; color: var(--dim); background: var(--box); border-radius: 99px; padding: 0.25rem 0.8rem; text-decoration: none; }
+.tags a:hover { color: var(--fg); }
+.sub-card { margin-top: 3rem; text-align: center; padding: 2rem 1.5rem; background: var(--box); border-radius: 12px; }
+.sub-card h2 { font-size: 1.375rem; margin: 0 0 0.4rem; }
+.sub-card p { color: var(--dim); margin: 0 0 1.25rem; }
+
+/* the tbr shelves */
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: 1rem; }
+.book { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.875rem; }
+.book img, .no-cover { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px; }
+.no-cover { display: grid; place-items: center; padding: 0.5rem; box-sizing: border-box; border: 1px dashed var(--line); font-size: 0.75rem; color: var(--dim); text-align: center; }
+.book .title { font-weight: 700; }
+.book .author { color: var(--dim); }
+
+/* quotes get their own box with a big pink quote mark so they stand apart */
+.quote, .footer-quote { position: relative; margin: 2rem 0; padding: 1.5rem 1.5rem 1.25rem 3.5rem; background: var(--box); border-radius: 12px; }
+.quote::before, .footer-quote::before { content: "\201C"; position: absolute; left: 0.75rem; top: 0.25rem; font: 800 3.5rem/1 var(--display); color: var(--pink); }
+.quote blockquote { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.4; }
+.quote figcaption { margin-top: 0.5rem; }
+.note, .callout { padding: 1rem 1.25rem; background: var(--box); border-radius: 8px; margin: 1.5rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+/* folding bits for the media list */
+details { border-top: 1px solid var(--line); padding: 0.75rem 0; }
+summary { cursor: pointer; font-weight: 700; }
+summary small { font-size: 0.8125rem; color: var(--dim); margin-left: 0.5rem; }
+.medialist { padding-left: 0; list-style: none; }
+.medialist li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.75rem; padding: 0.4rem 0; }
+.yr, .by, .line-note { font-size: 0.8125rem; color: var(--dim); }
+.line-note { display: block; }
+
+/* about: say hi and mail side by side */
+.note-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 2rem 0; }
+.note-pair .note { margin: 0; }
+.note-label { margin: 0 0 0.5rem; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); }
+address { font-style: normal; }
+
+/* stickers on the about page */
+.sticker { width: 7rem; float: right; margin: 0 0 1rem 1rem; }
+
+/* footer: the quote, socials, links, fine print, then the webring last */
+.site-footer { border-top: 1px solid var(--line); padding-block: 2.5rem 3rem; text-align: center; font-size: 0.875rem; color: var(--dim); }
+.footer-quote { margin: 0 0 2rem; text-align: left; color: var(--fg); font-size: 1rem; font-weight: 700; line-height: 1.4; }
+.footer-quote p { margin: 0; }
+.footer-quote-by { margin-top: 0.5rem !important; font-size: 0.875rem; font-weight: 400; color: var(--dim); }
+.socials, .footer-links ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.5rem; list-style: none; padding: 0; margin: 0; }
+.footer-links ul { margin-top: 0.75rem; }
+.social { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; color: var(--fg); }
+.social:hover { color: var(--link); }
+.social svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
+.footer-links a { color: var(--dim); text-decoration: none; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.footer-links a:hover { color: var(--fg); }
+.footer-copy { margin: 1.5rem 0 0; }
+.webring { margin: 0.25rem 0 0; }
+.webring a { color: var(--dim); }
+
+/* small phones */
+@media (max-width: 34rem) {
+  .site-name { font-size: 1.875rem; }
+  .site-name--small { font-size: 1.375rem; }
+  .masthead { padding-top: 3.5rem; }
+  .row { gap: 1rem; }
+  .row img { width: 5rem; height: 5rem; }
+  .row-title { font-size: 1.0625rem; }
+  .row-desc { font-size: 0.9375rem; }
+  .lede { font-size: 1.125rem; }
+  .post-body { font-size: 1.0625rem; }
+  .navrow ul { gap: 0 1.25rem; }
+}
+@media (max-width: 30rem) {
+  pre { padding: 0.75rem; font-size: 0.8em; margin-inline: -0.5rem; }
+  table { font-size: 0.9rem; }
+  th, td { padding: 0.5rem 0.4rem; overflow-wrap: break-word; hyphens: auto; }
+  th:first-child, td:first-child { padding-left: 0; }
+  th:last-child, td:last-child { padding-right: 0; }
 }
 
-/* about: two filled cards side by side, say hi in pink and mail in purple */
-.note-pair {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 1rem;
-  margin-block: 3rem;
-}
-.note-pair .note {
-  padding: 1.25rem;
-  border: 1px solid var(--hue);
-  box-shadow: 6px 6px 0 var(--hue);
-  background: color-mix(in srgb, var(--hue) 8%, transparent);
-}
-.note-pair .note p,
-.note-pair .note address {
-  margin: 0;
-  font-style: normal;
-}
-/* the label mixes a little text color into its hue so it stays readable on the tint */
-.note-pair .note .note-label {
-  margin-bottom: 0.4rem;
-  color: color-mix(in srgb, var(--hue) 70%, var(--fg));
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-
-/* ==========================================================================
-   8. TBR
-   the shelves. books come from open library (assets/js/tbr.js)
-   ========================================================================== */
-
-/* the shelf: a tidy grid of small covers, as many 5.75rem+ columns as fit (three on a phone) */
-.shelf {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr));
-  gap: 1.5rem 1rem;
-  margin-top: 1.25rem;
-}
-
-/* how many books are on a shelf, and the open library credit at the bottom */
-.shelf-count {
-  margin: 0.5rem 0 0;
-}
-.shelf-credit {
-  margin-top: var(--section-gap);
-}
-
-/* covers share a 2:3 shape so the grid stays even */
-.book img,
-.no-cover {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-}
-/* a book with no cover gets its title on a plain block instead */
-.no-cover {
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  padding: 0.5rem;
-  border: 1px dashed var(--dim);
-  color: var(--dim);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  text-align: center;
-}
-.book .title {
-  display: block;
-  margin-top: 0.5rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.3;
-  text-decoration-color: transparent;
-}
-.book .author {
-  display: block;
-  margin-top: 0.15rem;
-  color: var(--dim);
-  font-size: var(--text-sm);
-}
-
-/* reading now is the big one: the title in large type on the left, the cover on the right */
-.shelf--now {
-  grid-template-columns: minmax(0, 1fr);
-}
-.shelf--now .book {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 6.5rem;
-  align-content: start;
-  column-gap: 2rem;
-}
-.shelf--now .book img,
-.shelf--now .no-cover {
-  grid-column: 2;
-  grid-row: 1 / span 3;
-}
-.shelf--now .title {
-  margin-top: 0;
-  font-size: 1.625rem;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-.shelf--now .author {
-  margin-top: 0.4rem;
-  font-size: var(--text-md);
-}
-
-
-/* reading now: one card with the big cover on the left, the book on the right,
-   and a line along the bottom. square corners and a hard offset shadow, gumroad style. no hover */
-.now-card {
-  margin-top: 1.25rem;
-  padding: 1.25rem;
-  background: var(--soft);
-  border: 1px solid var(--purple);
-  box-shadow: 6px 6px 0 var(--purple);
-}
-.now-card .shelf--now {
-  margin-top: 0;
-}
-.now-card .shelf--now .book {
-  grid-template-columns: 8.5rem minmax(0, 1fr);
-  column-gap: 1.5rem;
-}
-.now-card .shelf--now .book img,
-.now-card .shelf--now .no-cover {
-  grid-column: 1;
-  grid-row: 1 / span 3;
-}
-.now-card .shelf--now .title,
-.now-card .shelf--now .author {
-  grid-column: 2;
-}
-.now-club {
-  margin: 1.25rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  color: var(--dim);
-}
-.now-club a {
-  color: var(--fg);
-}
-@media (max-width: 37.5rem) {
-  .now-card {
-    padding: 1rem;
-  }
-  .now-card .shelf--now .book {
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-    column-gap: 1rem;
-  }
-  .now-card .shelf--now .title {
-    font-size: 1.3rem;
-  }
-}
-
-
-/* ==========================================================================
-   9. FOOTER
-   its own darker band: the quote big, then socials, then links, then the copyright
-   ========================================================================== */
-
-/* the band runs edge to edge but the content lines up with the page */
-.site-footer {
-  margin-top: var(--section-gap);
-  padding: 3.5rem max(var(--gutter), calc((100% - var(--measure)) / 2 + var(--gutter))) 2.5rem;
-  background: var(--band);
-}
-
-/* the quote is the loud part: big, bright, with the pink mark on top */
-.footer-quote {
-  margin: 0;
-}
-.footer-quote::before {
-  content: "\201C";
-  display: block;
-  height: 2.25rem;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 4.5rem;
-  line-height: 1;
-  color: var(--pink);
-}
-.footer-quote p {
-  margin: 0;
-  color: var(--fg);
-  font-family: var(--font-body);
-  font-size: clamp(1.35rem, 3.5vw, 1.75rem);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-.footer-quote .footer-quote-by {
-  margin-top: 0.75rem;
-  color: var(--dim);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.footer-quote cite {
-  font-style: normal;
-}
-
-/* socials: little icons in a row on the left. each one is a 44px tap target and wears its own color on hover */
-.footer-socials {
-  margin-top: 2.5rem;
-}
-/* socials: square tiles flooded with each platform's color, tumblr in a rainbow.
-   pointing at one flips it: the color drains to an outline and the icon takes the color */
-.site-footer .socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.site-footer .social {
-  --brand: var(--fg);
-  --on-brand: var(--bg);
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  box-sizing: border-box;
-  color: var(--on-brand);
-  background: var(--brand);
-  border: 2px solid var(--brand);
-  transition: background-color 0.12s ease, color 0.12s ease;
-}
-.social svg {
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
-}
-.site-footer .social:hover,
-.site-footer .social:focus-visible {
-  color: var(--brand);
-  background: transparent;
-}
-.site-footer .social--bluesky { --brand: #1185fe; --on-brand: #fff; }
-/* github is black. on hover the outline and icon use the text color so they show on the dark band too */
-.site-footer .social--github { --brand: #000; --on-brand: #fff; }
-.site-footer .social--github:hover,
-.site-footer .social--github:focus-visible {
-  color: var(--fg);
-  border-color: var(--fg);
-}
-/* instagram wears its sunset gradient. on hover the gradient moves into the border */
-.site-footer .social--instagram {
-  color: #fff;
-  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
-  border: 0;
-}
-.site-footer .social--instagram:hover,
-.site-footer .social--instagram:focus-visible {
-  color: #d6249f;
-  background:
-    linear-gradient(var(--band), var(--band)) padding-box,
-    radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%) border-box;
-  border: 2px solid transparent;
-}
-/* tumblr is the rainbow one. on hover the rainbow moves into the border */
-.site-footer .social--tumblr {
-  --brand: #39abfb;
-  color: #fff;
-  background: linear-gradient(135deg, #f3791e, #eba730 22%, #c4cd46 42%, #51c443 58%, #3db4c2 78%, #39abfb);
-  border: 0;
-}
-.site-footer .social--tumblr:hover,
-.site-footer .social--tumblr:focus-visible {
-  color: var(--fg);
-  background:
-    linear-gradient(var(--band), var(--band)) padding-box,
-    linear-gradient(135deg, #f3791e, #eba730 22%, #c4cd46 42%, #51c443 58%, #3db4c2 78%, #39abfb) border-box;
-  border: 2px solid transparent;
-}
-
-/* the links: one row that wraps. 44px tall so they're easy to tap */
-.footer-links {
-  margin-top: 0.75rem;
-}
-.footer-links ul {
-  gap: 0 1.25rem;
-}
-.site-footer .footer-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--fg);
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  text-decoration: none;
-}
-.site-footer .footer-links a:hover {
-  color: var(--pink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.site-footer .footer-links a[aria-current="page"] {
-  color: color-mix(in srgb, var(--purple) 70%, var(--fg));
-}
-
-/* phone: every link is its own full width row with a little arrow, lines only between rows.
-   breathing room above the icons, the list and the fine print */
-@media (max-width: 37.5rem) {
-  .footer-socials {
-    margin-top: 2.5rem;
-  }
-  .footer-links {
-    margin-top: 1rem;
-  }
-  .footer-links ul {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-  .footer-links li + li {
-    border-top: 1px solid var(--line);
-  }
-  .site-footer .footer-links a {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 52px;
-  }
-  .site-footer .footer-links a::after {
-    content: "\2192";
-    color: var(--dim);
-    font-family: var(--font-mono);
-  }
-  .site-footer .footer-links a:hover::after {
-    color: var(--pink);
-  }
-  /* the fine print gets space instead of another line, so there's never a double rule */
-  .footer-copy {
-    margin-top: 2.5rem;
-    padding-top: 0;
-    border-top: 0;
-  }
-}
-
-/* the webring and the copyright under a thin line */
-.footer-copy {
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-}
-.footer-copy p {
-  margin: 0;
-}
-/* the copyright sits under the webring, smaller so it reads as the fine print. it stays the same gray as the rest so it still passes contrast */
-.footer-copy .copyright {
-  margin-top: 1rem;
-  font-size: 0.75rem;
-}
-.site-footer .webring a {
-  color: color-mix(in srgb, var(--orange) 70%, var(--fg));
-  text-underline-offset: 3px;
-}
-/* the bracket links never break in the middle. on a phone they drop to their own line */
-.webring-hops {
-  white-space: nowrap;
-}
-@media (max-width: 37.5rem) {
-  .webring-hops {
-    display: block;
-    margin-top: 0.35rem;
-  }
-}
-.site-footer .webring a:hover {
-  color: var(--bg);
-  background: var(--orange);
-  text-decoration: none;
-}
-
-
-/* ==========================================================================
-   10. STICKERS
-   tilted a little, they straighten and grow on hover. --tilt and --w come
-   from _data/stickers.yml
-   ========================================================================== */
-
-.sticker {
-  --tilt: 0deg;
-  --w: clamp(2.75rem, 9vw, 6rem);
-  width: min(var(--w), 40vw);
-  height: auto;
-  filter: drop-shadow(3px 3px 0 var(--shadow));
-  transform: rotate(var(--tilt));
-}
-.sticker--right {
-  float: right;
-  margin: 0.25rem 0 1rem 1.25rem;
-}
-.sticker--left {
-  float: left;
-  margin: 0.25rem 1.25rem 1rem 0;
-}
-
-
-/* ==========================================================================
-   11. ACCESSIBILITY
-   motion off for people who ask, real borders in high contrast mode
-   ========================================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .entry,
-  .theme-toggle,
-  a {
-    transition: none;
-  }
-}
-
-@media (forced-colors: active) {
-  main > section:not(.hero),
-  .note {
-    border-color: CanvasText;
-  }
-}
-
-
-/* ==========================================================================
-   12. THE MEDIA LIST
-   a sticky jump bar and one line per title
-   ========================================================================== */
-
-/* jump links stay put while you scroll. on a phone they scroll sideways */
-.jump {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  padding: 0.625rem 0;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-}
-.jump a {
-  padding: 0.3rem 0.625rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  text-decoration: none;
-  color: var(--fg);
-  border: 2px solid var(--fg);
-}
-.jump a:hover {
-  border-color: var(--pink);
-  color: var(--pink);
-}
-.jump small {
-  color: var(--dim);
-}
-/* headings land below the sticky bar, not under it */
-.post section[id] {
-  scroll-margin-top: 4rem;
-}
-
-.list-sub {
-  margin: -0.5rem 0 1rem;
-  color: var(--dim);
-}
-
-
-/* one line per title: year on the left, then title, who made it, a note */
-.medialist {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.medialist li {
-  display: grid;
-  grid-template-columns: 3.25rem 1fr;
-  gap: 0.875rem;
-  padding: 0.5rem 0;
-  border-top: 1px solid var(--line);
-}
-.medialist .yr {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  line-height: 1.9;
-  color: var(--dim);
-}
-.medialist cite {
-  font-style: normal;
-  font-weight: 700;
-}
-.medialist .by {
-  color: var(--dim);
-}
-.medialist .by::before {
-  content: " · ";
-}
-.medialist .line-note {
-  display: block;
-  font-size: 0.9rem;
-  font-style: italic;
-  color: var(--dim);
-}
-.medialist--roots .yr {
-  color: var(--yellow);
-}
-.medialist--next .yr {
-  color: var(--cyan);
-}
-
-@media (max-width: 37.5rem) {
-  .jump {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .jump a {
-    flex: none;
-  }
-  .medialist li {
-    grid-template-columns: 2.75rem 1fr;
-    gap: 0.625rem;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
+/* less motion for people who asked for it */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

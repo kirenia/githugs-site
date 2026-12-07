@@ -13,19 +13,8 @@ redirect_from:
 
 Most cyberpunk stories were written before the world they describe existed, and some of it landed uncomfortably close. Here's the running list of cyberpunk, plus the stories it grew from and its neighbors.
 
-<nav class="jump" aria-label="Jump to a section">
-  <a href="#books">Books <small>11</small></a>
-  <a href="#films">Films <small>10</small></a>
-  <a href="#tv-and-anime">TV and anime <small>9</small></a>
-  <a href="#games">Games <small>5</small></a>
-  <a href="#essays">Essays <small>6</small></a>
-  <a href="#roots">Roots <small>13</small></a>
-  <a href="#next-door">Next door <small>14</small></a>
-</nav>
-
-
-<section id="books">
-  <h2>Books</h2>
+<details id="books">
+  <summary>Books <small>11</small></summary>
   <ol class="medialist">
     <li><span class="yr">1984</span><span><cite>Neuromancer</cite> <span class="by">William Gibson</span></span></li>
     <li><span class="yr">1984</span><span><cite>Dr. Adder</cite> <span class="by">K.W. Jeter</span>
@@ -43,10 +32,10 @@ Most cyberpunk stories were written before the world they describe existed, and 
     <li><span class="yr">2004</span><span><cite>Market Forces</cite> <span class="by">Richard K. Morgan</span></span></li>
     <li><span class="yr">2014</span><span><cite>The Peripheral</cite> <span class="by">William Gibson</span></span></li>
   </ol>
-</section>
+</details>
 
-<section id="films">
-  <h2>Films</h2>
+<details id="films">
+  <summary>Films <small>10</small></summary>
   <ol class="medialist">
     <li><span class="yr">1982</span><span><cite>Blade Runner</cite></span></li>
     <li><span class="yr">1988</span><span><cite>Akira</cite></span></li>
@@ -61,10 +50,10 @@ Most cyberpunk stories were written before the world they describe existed, and 
       <span class="line-note">the live-action one</span></span></li>
     <li><span class="yr">2019</span><span><cite>Alita: Battle Angel</cite></span></li>
   </ol>
-</section>
+</details>
 
-<section id="tv-and-anime">
-  <h2>TV and anime</h2>
+<details id="tv-and-anime">
+  <summary>TV and anime <small>9</small></summary>
   <ol class="medialist">
     <li><span class="yr">1998</span><span><cite>Serial Experiments Lain</cite></span></li>
     <li><span class="yr">2002</span><span><cite>Ghost in the Shell: Stand Alone Complex</cite></span></li>
@@ -76,10 +65,10 @@ Most cyberpunk stories were written before the world they describe existed, and 
     <li><span class="yr">2022</span><span><cite>Pantheon</cite></span></li>
     <li><span class="yr">2022</span><span><cite>The Peripheral</cite></span></li>
   </ol>
-</section>
+</details>
 
-<section id="games">
-  <h2>Games</h2>
+<details id="games">
+  <summary>Games <small>5</small></summary>
   <ol class="medialist">
     <li><span class="yr">1989</span><span><cite>Shadowrun</cite></span></li>
     <li><span class="yr">1990</span><span><cite>Cyberpunk 2020</cite>
@@ -88,10 +77,10 @@ Most cyberpunk stories were written before the world they describe existed, and 
     <li><span class="yr">2000</span><span><cite>Deus Ex</cite></span></li>
     <li><span class="yr">2020</span><span><cite>Cyberpunk 2077</cite></span></li>
   </ol>
-</section>
+</details>
 
-<section id="essays">
-  <h2>Essays</h2>
+<details id="essays">
+  <summary>Essays <small>6</small></summary>
   <ol class="medialist">
     <li><span class="yr">1992</span><span><cite>The Hacker Crackdown</cite> <span class="by">Bruce Sterling</span>
       <span class="line-note">nonfiction, the real hackers</span></span></li>
@@ -102,10 +91,10 @@ Most cyberpunk stories were written before the world they describe existed, and 
     <li><span class="yr">2025</span><span><cite>Enshittification</cite> <span class="by">Cory Doctorow</span>
       <span class="line-note">the cyberpunk future, as nonfiction</span></span></li>
   </ol>
-</section>
+</details>
 
-<section id="roots">
-  <h2>Roots</h2>
+<details id="roots">
+  <summary>Roots <small>13</small></summary>
   <p class="list-sub">Came before cyberpunk had a name, and shaped it.</p>
   <ol class="medialist medialist--roots">
     <li><span class="yr">1909</span><span><cite>The Machine Stops</cite> <span class="by">E.M. Forster</span>
@@ -128,10 +117,10 @@ Most cyberpunk stories were written before the world they describe existed, and 
       <span class="line-note">beat Neuromancer to the punch by three years</span></span></li>
     <li><span class="yr">1981</span><span><cite>VALIS</cite> <span class="by">Philip K. Dick</span></span></li>
   </ol>
-</section>
+</details>
 
-<section id="next-door">
-  <h2>Next door</h2>
+<details id="next-door">
+  <summary>Next door <small>14</small></summary>
   <p class="list-sub">Cyberpunk-adjacent. Not quite the genre, but you'll see why they're here.</p>
   <ol class="medialist medialist--next">
     <li><span class="yr">1975</span><span><cite>Rollerball</cite> <span class="by">film</span>
@@ -155,7 +144,7 @@ Most cyberpunk stories were written before the world they describe existed, and 
     <li><span class="yr">2010</span><span><cite>Tron: Legacy</cite> <span class="by">film</span></span></li>
     <li><span class="yr">2020</span><span><cite>Upload</cite> <span class="by">tv</span></span></li>
   </ol>
-</section>
+</details>
 
 <div class="note" markdown="1">
 Some of these are faves of mine, but a lot of these came from you! If something is missing or you thought of another cool thing to add, [send it over](mailto:githugs@proton.me) and I'll add it. Happy lore-ing!

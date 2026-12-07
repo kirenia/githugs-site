@@ -18,7 +18,7 @@ Buy from a shop in your own region if you can. The links below go to the maker o
 
 ## Parts List
 
-### Computer - from ~$17
+### Computer - from ~$15
 
 A Raspberry Pi, basically a credit-card-sized computer.
 

@@ -6,7 +6,7 @@ permalink: /tags/
 
 {% assign tags = site.posts | map: "tags" | join: "," | split: "," | uniq | sort %}
 
-<ul>
+<ul class="tag-list">
   {% for tag in tags %}
   <li>{% include tag.html name=tag %}</li>
   {% endfor %}

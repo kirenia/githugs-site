@@ -15,33 +15,54 @@
       href="{{ '/assets/css/style.css' | relative_url }}" />
     <link
       rel="preload"
-      href="{{ '/assets/fonts/FiraSans/FiraSans-Regular.woff2' | relative_url }}"
+      href="{{ '/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Regular.woff2' | relative_url }}"
       as="font"
       type="font/woff2"
       crossorigin />
       <link rel="icon" type="image/png" href="{{ '/assets/img/stickers/star.png' | relative_url }}" />
       {% feed_meta %}
+    <!-- set the saved theme before the page paints so there is no flash of light -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body>
+  <body{% if page.url == '/' %} class="home"{% endif %}>
     <a class="skip-link" href="#content">Skip to content</a>
-    <header class="site-header">
-      <div class="site-header-inner">
-        <a class="site-name" href="/">githugs<span>.lol</span></a>
-        <nav class="site-nav" aria-label="Main navigation">
-          <ul>
-            <li><a href="/blog/" {% if page.url contains '/blog/' %}aria-current="page"{% endif %}>Blog</a></li>
-            <li><a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a></li>
-            <li><button type="button" class="theme-toggle" id="theme-toggle">jack out</button></li>
-          </ul>
-        </nav>
+
+    <header class="masthead">
+      <button type="button" class="theme-toggle" id="theme-toggle">jack out</button>
+      {% if page.url == '/' %}
+      <!-- the home page gets the big masthead: me, the name, one line, two buttons -->
+      <img class="avatar" src="{{ '/assets/img/me.jpg' | relative_url }}" alt="" width="64" height="64" />
+      <a class="site-name" href="/">githugs<span>.lol</span></a>
+      <p class="tagline">{{ site.description }}</p>
+      <div class="actions">
+        <a class="btn btn--solid" href="/feed.xml">Follow by RSS</a>
+        <a class="btn" href="https://www.patreon.com/githugs">Join the book club</a>
       </div>
+      {% else %}
+      <!-- every other page gets the small one -->
+      <a class="site-name site-name--small" href="/">githugs<span>.lol</span></a>
+      {% endif %}
     </header>
 
-    <main id="content" tabindex="-1">
-      {% if page.title and page.url != '/' %}
+    <nav class="navrow" aria-label="Main navigation">
+      <ul>
+        <li><a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a></li>
+        <li><a href="/blog/" {% if page.url contains '/blog/' %}aria-current="page"{% endif %}>Notes</a></li>
+        <li><a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a></li>
+        <li><a href="/tbr/" {% if page.url == '/tbr/' %}aria-current="page"{% endif %}>TBR</a></li>
+      </ul>
+    </nav>
+
+    <main id="content" tabindex="-1"{% if page.layout == 'post' %} class="main--post"{% endif %}>
+      {% if page.title and page.url != '/' and page.layout != 'post' %}
       <h1>{{ page.title }}</h1>
-      {% endif %} {% if page.description and page.layout == 'post' %}
-      <p>{{ page.description }}</p>
       {% endif %} {{ content }}
     </main>
 
@@ -49,32 +70,19 @@
       <!-- the line from the book, same one the old site ended on -->
       <blockquote class="footer-quote">
         <p>We can restore the web as a tool for collaboration, creativity and compassion across cultural borders.</p>
-        <p class="footer-quote-by">Tim Berners-Lee, <cite>This Is for Everyone</cite> (2025)</p>
+        <p class="footer-quote-by">Tim Berners-Lee, <cite>This Is for Everyone</cite></p>
       </blockquote>
-
-      <!-- where else i post -->
-      <nav class="footer-socials" aria-label="githugs on other sites">
-        {% include socials.html %}
-      </nav>
-
-      <!-- the pages the header has no room for, plus the book club -->
+      <nav aria-label="githugs on other sites">{% include socials.html %}</nav>
       <nav class="footer-links" aria-label="More pages">
         <ul>
-          <li><a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a></li>
-          <li><a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a></li>
-          <li><a href="/archive/" {% if page.url == '/archive/' %}aria-current="page"{% endif %}>Archive</a></li>
-          <li><a href="/tags/" {% if page.url == '/tags/' %}aria-current="page"{% endif %}>Tags</a></li>
-          <li><a href="/tbr/" {% if page.url == '/tbr/' %}aria-current="page"{% endif %}>TBR</a></li>
+          <li><a href="/archive/">Archive</a></li>
+          <li><a href="/tags/">Tags</a></li>
           <li><a href="/feed.xml">RSS</a></li>
-          <li><a href="https://www.patreon.com/githugs">Free book club</a></li>
+          <li><a href="https://www.patreon.com/githugs">Book club</a></li>
         </ul>
       </nav>
-
-      <!-- my webring the old school way, then the copyright, small and quiet -->
-      <div class="footer-copy">
-        <p class="webring">This site is part of the <a href="https://kire.neocities.org/">githugs webring</a>. <span class="webring-hops">[ <a href="https://kire.neocities.org/go.html?from=https://githugs.lol&amp;to=prev">&larr; prev</a> | <a href="https://kire.neocities.org/go.html?to=random">random</a> | <a href="https://kire.neocities.org/go.html?from=https://githugs.lol&amp;to=next">next &rarr;</a> ]</span></p>
-        <p class="copyright">&copy; {{ site.time | date: "%Y" }} Kire G&oacute;ngora, better known as githugs</p>
-      </div>
+      <p class="footer-copy">&copy; {{ site.time | date: "%Y" }} Kire G, better known as GitHugs</p>
+      <p class="webring"><a href="https://kire.neocities.org/go.html?from=https://githugs.lol&amp;to=prev" aria-label="previous site">&larr;</a> <a href="https://kire.neocities.org/">githugs webring</a> <a href="https://kire.neocities.org/go.html?from=https://githugs.lol&amp;to=next" aria-label="next site">&rarr;</a></p>
     </footer>
     <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
   </body>
