@@ -11,6 +11,8 @@ I host [A (slightly) Better Tomorrow](https://aslightlybetterpod.com/), an indep
 
 Work stuff is over at [kirenia.me](https://kirenia.me).
 
+This site is open source! The code is on [GitHub](https://github.com/kirenia/githugs-site) if you want to see how it's built, borrow it, or remix it.
+
 <figure class="quote">
   <blockquote>&hellip;we can take the web back. It&rsquo;s not too late.</blockquote>
   <figcaption>Tim Berners-Lee, <cite>This Is for Everyone</cite></figcaption>
