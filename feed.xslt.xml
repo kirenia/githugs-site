@@ -8,7 +8,7 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>githugs RSS feed</title>
-        <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+        <link rel="icon" type="image/png" href="/assets/img/stickers/star.png" />
         <style>
           @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; src: url("/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Regular.woff2") format("woff2"); }
           @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; src: url("/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Bold.woff2") format("woff2"); }
