@@ -21,3 +21,5 @@ Work stuff is at [kirenia.me](https://kirenia.me). This site is built with Jekyl
 <address>{% for line in site.data.contact.snail_mail %}{{ line | escape }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</address>
 </div>
 </div>
+
+<p class="thanks">Thank you to {% for name in site.data.supporters %}{% if forloop.last and forloop.length > 1 %}and {% endif %}{{ name | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %} for <a href="https://www.patreon.com/githugs">your support</a>.</p>

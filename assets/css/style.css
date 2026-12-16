@@ -208,6 +208,7 @@ summary small { font-size: 0.8125rem; color: var(--dim); margin-left: 0.5rem; }
 .note-pair .note { margin: 0; }
 .note-label { margin: 0 0 0.5rem; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); }
 address { font-style: normal; }
+.thanks { color: var(--dim); font-size: 0.9375rem; }
 
 /* footer */
 .site-footer { border-top: 1px solid var(--line); padding-block: 2.5rem 3rem; text-align: center; font-size: 0.875rem; color: var(--dim); }
