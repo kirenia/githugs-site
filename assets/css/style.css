@@ -24,7 +24,7 @@
   --body: "Atkinson Hyperlegible", system-ui, sans-serif;
   --display: "Bricolage Grotesque", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
-  --width: 42rem;
+  --width: 48rem; /* substack width: 728px of text plus padding */
 }
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
