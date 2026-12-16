@@ -36,7 +36,7 @@ Heads up: flashing **erases the card**, so use a blank one or copy anything off 
 
 Before it writes, Imager asks if you want to customise the OS. Say yes and set:
 
-- a **username** - lowercase, no spaces (like `kire`)
+- a **username** - lowercase, no spaces (like `githugs`)
 - a **hostname** you'll remember - mine is the deck's name (like `writerdeck`). You'll use this to connect in the next step.
 - your **wifi** network and password
 - tick the box to **enable SSH**

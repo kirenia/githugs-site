@@ -9,7 +9,7 @@ description: "Journal of a software engineer who loves scifi stories and the ope
   {% if latest.image %}<img src="{{ latest.image | relative_url }}" alt="" />{% endif %}
   <h2>{{ latest.title | escape }}</h2>
   {% if latest.description %}<p class="row-desc">{{ latest.description | escape }}</p>{% endif %}
-  <p class="byline">Kire G &middot; <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%-d %b %Y" }}</time></p>
+  <p class="byline">GitHugs &middot; <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%-d %b %Y" }}</time></p>
 </a>
 
 <ul class="rows">

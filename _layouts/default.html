@@ -38,14 +38,14 @@
       <button type="button" class="theme-toggle" id="theme-toggle">jack out</button>
       {% if page.url == '/' %}
       <img class="avatar" src="{{ '/assets/img/me.jpg' | relative_url }}" alt="" width="64" height="64" />
-      <a class="site-name" href="/">githugs<span>.lol</span></a>
+      <a class="site-name" href="/"><span>@</span>githugs</a>
       <p class="tagline">{{ site.description }}</p>
       <div class="actions">
         <a class="btn btn--solid" href="/feed.xml">Follow by RSS</a>
         <a class="btn" href="https://www.patreon.com/githugs">Join the book club</a>
       </div>
       {% else %}
-      <a class="site-name site-name--small" href="/">githugs<span>.lol</span></a>
+      <a class="site-name site-name--small" href="/"><span>@</span>githugs</a>
       {% endif %}
     </header>
 
@@ -78,7 +78,7 @@
           <li><a href="https://www.patreon.com/githugs">Book club</a></li>
         </ul>
       </nav>
-      <p class="footer-copy">&copy; {{ site.time | date: "%Y" }} Kire G, better known as GitHugs</p>
+      <p class="footer-copy">&copy; {{ site.time | date: "%Y" }} GitHugs</p>
       <p class="webring"><a href="https://kire.neocities.org/go.html?from=https://githugs.lol&amp;to=prev" aria-label="previous site">&larr;</a> <a href="https://kire.neocities.org/">githugs webring</a> <a href="https://kire.neocities.org/go.html?from=https://githugs.lol&amp;to=next" aria-label="next site">&rarr;</a></p>
     </footer>
     <script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
