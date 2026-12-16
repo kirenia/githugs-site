@@ -11,5 +11,3 @@ description: "What I'm up to right now."
 - Building small apps for my own life like a money app and a daily notebook.
 - Simplifying my corner of the internet with fewer accounts and one home.
 - Getting ready to write a tech column.
-
-This is a [now page](https://nownownow.com/about). If you're reading it a while from now, I'm probably doing something else.
