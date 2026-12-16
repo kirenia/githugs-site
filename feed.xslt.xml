@@ -33,7 +33,7 @@
       </head>
       <body>
         <main>
-          <h1>Every new post, without the enshittification</h1>
+          <h1>Every new post without the enshittification</h1>
           <div class="intro">
             <p>This is my RSS feed. Copy <code>githugs.lol/feed.xml</code> into a feed reader and new posts show up for you. No algorithm, no inbox, no tracking.</p>
             <p>New to RSS? <a href="https://aboutfeeds.com/">About Feeds</a> explains it in a few minutes.</p>

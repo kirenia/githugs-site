@@ -1,0 +1,27 @@
+---
+layout: default
+title: Every new post without the enshittification
+permalink: /rss/
+description: "Follow githugs.lol in any RSS reader."
+---
+
+<div class="rss-intro">
+  <p>This is my RSS feed. Copy the address below into a feed reader and new posts show up for you. No algorithm, no inbox.</p>
+  <p class="rss-copy"><code id="feed-url">https://githugs.lol/feed.xml</code> <button type="button" class="btn" id="copy-feed">Copy</button></p>
+  <p class="rss-new">New to RSS? <a href="https://aboutfeeds.com/">About Feeds</a> explains it in a few minutes.</p>
+</div>
+
+<ul class="rows">
+  {% for post in site.posts limit: 10 %}{% include post-row.html post=post %}{% endfor %}
+</ul>
+
+<script>
+  // copy the feed address
+  document.getElementById("copy-feed").addEventListener("click", function () {
+    var btn = this;
+    navigator.clipboard.writeText(document.getElementById("feed-url").textContent).then(function () {
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = "Copy"; }, 2000);
+    });
+  });
+</script>
