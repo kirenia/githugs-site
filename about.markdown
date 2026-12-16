@@ -31,4 +31,6 @@ This site is open source! The code is on [GitHub](https://github.com/kirenia/git
 
 <h2 class="section-title" id="support">Support</h2>
 
-If you want to support me, I'm on [Patreon](https://www.patreon.com/githugs). The book club is free, and the books I talk about are in [my shop on Bookshop](https://bookshop.org/shop/githugs). Paid members get the Discord, the book club live discussion replays, extended cuts, downloads, lore deep dives and physical goods I make and ship myself. Supporters who opt in get their name on [my supporters page](/supporters/).
+If you want to support me, I'm on [Patreon](https://www.patreon.com/githugs). The book club is free, and the books I talk about are in [my shop on Bookshop](https://bookshop.org/shop/githugs). Paid members get the Discord, the book club live discussion replays, extended cuts, downloads, lore deep dives and physical goods I make and ship myself.
+
+<p class="thanks">Thank you to {% for name in site.data.supporters %}{% if forloop.last and forloop.length > 1 %}and {% endif %}{{ name | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %} for backing this.</p>
