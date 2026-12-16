@@ -4,6 +4,18 @@ title: Notes
 permalink: /blog/
 ---
 
+<div class="search" data-pagefind-ignore>
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <div id="search"></div>
+  <script src="/pagefind/pagefind-ui.js"></script>
+  <script>
+    // search my notes. it only works on the live site
+    window.addEventListener("DOMContentLoaded", function () {
+      if (window.PagefindUI) new PagefindUI({ element: "#search", showImages: false, resetStyles: false, translations: { placeholder: "Search notes" } });
+    });
+  </script>
+</div>
+
 <ul class="rows">
   {% for post in site.posts %}{% include post-row.html post=post %}{% endfor %}
 </ul>

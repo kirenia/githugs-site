@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- makes the feed look nice when someone opens it in a browser. feed readers ignore this -->
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:atom="http://www.w3.org/2005/Atom">
+  <xsl:output method="html" version="5.0" encoding="UTF-8" indent="yes" />
+  <xsl:template match="/">
+    <html lang="en">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>githugs RSS feed</title>
+        <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+        <style>
+          @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; src: url("/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Regular.woff2") format("woff2"); }
+          @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; src: url("/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Bold.woff2") format("woff2"); }
+          @font-face { font-family: "Bricolage Grotesque"; font-weight: 800; src: url("/assets/fonts/BricolageGrotesque/BricolageGrotesque-ExtraBold.woff2") format("woff2"); }
+          :root { color-scheme: light dark; --bg: light-dark(#fffbeb, #22212c); --fg: light-dark(#1f1f1f, #f8f8f2); --dim: light-dark(#6c664b, #a6a2c0); --line: light-dark(#e6e1cf, #454158); --box: light-dark(#f6f1dc, #2c2a3a); --link: light-dark(#644ac9, #9580ff); --pink: light-dark(#a3144d, #ff80bf); --cyan: light-dark(#036a96, #80ffea); }
+          body { margin: 0; background: var(--bg); color: var(--fg); font: 1.0625rem/1.65 "Atkinson Hyperlegible", system-ui, sans-serif; }
+          main { max-width: 48rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+          a { color: var(--link); }
+          h1 { font: 800 clamp(2rem, 6vw, 2.5rem)/1.1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
+          .intro { background: var(--box); border-radius: 12px; padding: 1.25rem 1.4rem; margin: 0 0 2rem; }
+          .intro p { margin: 0 0 0.5rem; }
+          .intro p:last-child { margin: 0; color: var(--dim); font-size: 0.9375rem; }
+          code { background: var(--bg); color: var(--cyan); padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+          ul { list-style: none; margin: 0; padding: 0; }
+          li { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+          li a { font-weight: 700; font-size: 1.125rem; color: var(--fg); text-decoration: none; }
+          li a:hover { color: var(--link); }
+          li p { margin: 0.25rem 0 0; color: var(--dim); font-size: 0.9375rem; }
+          .back { display: inline-block; margin-top: 2rem; font-weight: 700; }
+          :focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+        </style>
+      </head>
+      <body>
+        <main>
+          <h1>Every new post, without the enshittification</h1>
+          <div class="intro">
+            <p>This is my RSS feed. Copy <code>githugs.lol/feed.xml</code> into a feed reader and new posts show up for you. No algorithm, no inbox, no tracking.</p>
+            <p>New to RSS? <a href="https://aboutfeeds.com/">About Feeds</a> explains it in a few minutes.</p>
+          </div>
+          <ul>
+            <xsl:for-each select="/atom:feed/atom:entry">
+              <li>
+                <a><xsl:attribute name="href"><xsl:value-of select="atom:link/@href" /></xsl:attribute><xsl:value-of select="atom:title" /></a>
+                <p><xsl:value-of select="atom:summary" /></p>
+              </li>
+            </xsl:for-each>
+          </ul>
+          <a class="back" href="/">Back to githugs.lol</a>
+        </main>
+      </body>
+    </html>
+  </xsl:template>
+</xsl:stylesheet>

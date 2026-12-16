@@ -226,6 +226,28 @@ address { font-style: normal; }
 .now-book p { margin: 0; }
 .now-book small { display: block; color: var(--dim); }
 
+/* table of contents on long posts */
+.toc { background: var(--box); border-radius: 8px; padding: 1rem 1.25rem; margin: 0 0 2rem; font-size: 0.9375rem; }
+.toc-label { margin: 0 0 0.4rem; font-size: 0.8125rem; font-weight: 700; color: var(--dim); }
+.toc ol { margin: 0; padding-left: 1.2rem; }
+.toc li { margin: 0.15rem 0; }
+.toc a { color: var(--fg); text-decoration: none; }
+.toc a:hover { color: var(--link); }
+.toc .is-active-link { color: var(--pink); font-weight: 700; }
+
+/* hug button */
+.hug { display: flex; align-items: center; gap: 1rem; margin-top: 2.5rem; }
+.hug-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 1.1rem; border: 2px solid var(--pink); border-radius: 99px; background: none; color: var(--pink); font: 700 1rem var(--body); cursor: pointer; transition: transform 0.15s; }
+.hug-btn svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
+.hug-btn:hover, .hug-btn[aria-pressed="true"] { background: var(--pink); color: var(--bg); }
+.hug-btn:active { transform: scale(0.95); }
+.hug p { margin: 0; color: var(--dim); }
+
+/* search on the notes page */
+.search { margin: 1rem 0 1.5rem; --pagefind-ui-scale: 0.9; --pagefind-ui-primary: var(--link); --pagefind-ui-text: var(--fg); --pagefind-ui-background: var(--box); --pagefind-ui-border: var(--line); --pagefind-ui-tag: var(--box); --pagefind-ui-border-width: 1px; --pagefind-ui-border-radius: 8px; --pagefind-ui-font: var(--body); }
+.search mark { background: var(--pink); color: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .hug-btn { transition: none; } }
+
 /* footer */
 .site-footer { border-top: 1px solid var(--line); padding-block: 2.5rem 3rem; text-align: center; font-size: 0.875rem; color: var(--dim); }
 .footer-quote { margin: 0 0 2rem; text-align: left; color: var(--fg); font-size: 1rem; font-weight: 700; line-height: 1.4; }
