@@ -44,7 +44,6 @@
         <ul>
           <li><a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a></li>
           <li><a href="/blog/" {% if page.url contains '/blog/' %}aria-current="page"{% endif %}>Notes</a></li>
-          <li><a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a></li>
           <li><a href="/now/" {% if page.url == '/now/' %}aria-current="page"{% endif %}>Now</a></li>
         </ul>
       </nav>
@@ -74,7 +73,7 @@
           <li><a href="/archive/">Archive</a></li>
           <li><a href="/tags/">Tags</a></li>
           <li><a href="/rss/">RSS</a></li>
-          <li><a href="https://www.patreon.com/githugs">Book club</a></li>
+          <li><a href="/about/">About</a></li>
         </ul>
       </nav>
       <p class="footer-copy">&copy; {{ site.time | date: "%Y" }} a site by Kire G. better known as GitHugs</p>
