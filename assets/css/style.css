@@ -211,6 +211,21 @@ summary small { font-size: 0.8125rem; color: var(--dim); margin-left: 0.5rem; }
 address { font-style: normal; }
 .thanks { color: var(--dim); font-size: 0.9375rem; }
 
+/* now page */
+.now-mood { font-size: 1.25rem; font-weight: 700; margin: 0 0 0.25rem; }
+.now-updated { margin: 0 0 2rem; font-size: 0.875rem; color: var(--dim); }
+.now-grid { display: grid; gap: 1rem; }
+.now-card { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.25rem 0.9rem; align-items: start; padding: 1.1rem 1.25rem; background: var(--box); border-radius: 8px; }
+.now-card > svg { width: 2rem; height: 2rem; fill: var(--link); margin-top: 0.15rem; }
+.now-card:nth-child(even) > svg { fill: var(--pink); }
+.now-card h2 { grid-column: 2; margin: 0; font: 700 0.875rem var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); }
+.now-card ul { grid-column: 2; margin: 0.35rem 0 0; padding: 0; list-style: none; }
+.now-card li { margin: 0.2rem 0; }
+.now-book { grid-column: 2; display: flex; gap: 1rem; align-items: center; margin-top: 0.5rem; }
+.now-cover { width: 4.5rem; height: auto; aspect-ratio: 2 / 3; object-fit: cover; flex: none; border-radius: 4px; background: var(--line); }
+.now-book p { margin: 0; }
+.now-book small { display: block; color: var(--dim); }
+
 /* footer */
 .site-footer { border-top: 1px solid var(--line); padding-block: 2.5rem 3rem; text-align: center; font-size: 0.875rem; color: var(--dim); }
 .footer-quote { margin: 0 0 2rem; text-align: left; color: var(--fg); font-size: 1rem; font-weight: 700; line-height: 1.4; }
