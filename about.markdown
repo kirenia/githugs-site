@@ -20,6 +20,10 @@ This site is open source! The code is on [GitHub](https://github.com/kirenia/git
 
 <div class="note-pair">
 <div class="note">
+<p class="note-label">Reading now</p>
+<p><cite>Snow Crash</cite> by Neal Stephenson. <a href="https://www.patreon.com/githugs">Join my book club</a> and read it with us.</p>
+</div>
+<div class="note">
 <p class="note-label">Say hi</p>
 <p>Want to build something together, or just say hi? I'm <a href="mailto:githugs@proton.me">githugs@proton.me</a>, and I read everything.</p>
 </div>
