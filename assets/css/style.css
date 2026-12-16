@@ -271,7 +271,7 @@ address { font-style: normal; }
 .footer-links a:hover { color: var(--fg); }
 .footer-copy { margin: 1.5rem 0 0; }
 .webring { margin: 0.25rem 0 0; }
-.webring a { color: var(--dim); }
+.webring a { color: var(--dim); display: inline-block; min-width: 1.75rem; min-height: 1.75rem; padding: 0.25rem 0.4rem; text-align: center; }
 
 /* small phones */
 @media (max-width: 34rem) {
