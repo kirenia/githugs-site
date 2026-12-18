@@ -9,7 +9,7 @@ I'm a software engineer who's been making things for the web since 2015. Before 
 
 I host [A (slightly) Better Tomorrow](https://aslightlybetterpod.com/), a podcast about the future, and I run a [free scifi book club](https://www.patreon.com/githugs). Away from the keyboard I'm with my kids and two cats or wearing out my library card.
 
-Work stuff is at [kirenia.me](https://kirenia.me). This site is built with Jekyll and Ruby and it's open source on [GitHub](https://github.com/kirenia/githugs-site).
+Work stuff is at [kirethe.dev](https://kirethe.dev). This site is built with Jekyll and Ruby and it's open source on [GitHub](https://github.com/kirenia/githugs-site).
 
 <div class="note-pair">
 <div class="note">
