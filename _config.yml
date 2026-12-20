@@ -3,9 +3,23 @@ description: "Journal of a software engineer who loves scifi stories and the ope
 url: "https://githugs.lol"
 baseurl: ""
 permalink: /:year/:month/:day/:title/
+# site look: journal (big serif headline) or index (typed table of contents)
+look: index
 plugins:
   - jekyll-feed
   - jekyll-redirect-from
   - jekyll-sitemap
 feed:
   xsl: true
+
+# only the homepage and blog posts go in the sitemap
+defaults:
+  - scope:
+      path: ""
+    values:
+      sitemap: false
+  - scope:
+      path: ""
+      type: posts
+    values:
+      sitemap: true

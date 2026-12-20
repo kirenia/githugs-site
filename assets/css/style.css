@@ -6,27 +6,30 @@
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Bold.woff2") format("woff2"); }
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: italic; font-display: swap; src: url("/assets/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Italic.woff2") format("woff2"); }
-@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("/assets/fonts/JetBrainsMono/JetBrainsMono-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 200 800; font-display: swap; src: url("/assets/fonts/Newsreader/Newsreader-Variable.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 200 800; font-style: italic; font-display: swap; src: url("/assets/fonts/Newsreader/Newsreader-Variable-Italic.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("/assets/fonts/JetBrainsMono/JetBrainsMono-Variable.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-style: italic; font-display: swap; src: url("/assets/fonts/JetBrainsMono/JetBrainsMono-Variable-Italic.woff2") format("woff2"); }
 
-/* vercel light and dark. one purple: the softer one on dark, a deeper one so it still reads on white */
+/* ghost journal: warm paper by day, warm ink by night, one terracotta accent */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#fff, #0a0a0a);
-  --fg: light-dark(#171717, #ededed);
-  --dim: light-dark(#666, #a1a1a1);
-  --line: light-dark(#eaeaea, #2e2e2e);
-  --line-hover: light-dark(#c9c9c9, #454545);
-  --box: light-dark(#fafafa, #1a1a1a);
+  --bg: light-dark(#fbfaf7, #171614);
+  --fg: light-dark(#1c1b19, #eeebe4);
+  --dim: light-dark(#6b675f, #a8a297);
+  --line: light-dark(#e8e4db, #2e2b27);
+  --line-hover: light-dark(#cfc9bd, #48433c);
+  --box: light-dark(#f3f0e9, #201e1b);
   --link: var(--fg);
   --on-link: var(--bg);
-  --pink: light-dark(#8a6cff, #bd93f9);
-  --hl: #bd93f9;
-  --on-hl: #0a0a0a;
-  --focus: light-dark(#8a6cff, #bd93f9);
+  --pink: light-dark(#b4441f, #f08a62);
+  --hl: light-dark(#f6d6c8, #5a2c1c);
+  --on-hl: var(--fg);
+  --focus: light-dark(#b4441f, #f08a62);
   --body: "Atkinson Hyperlegible", system-ui, sans-serif;
-  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --display: "Newsreader", Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
-  --width: 48rem; /* substack width */
+  --width: 40rem; /* journal width */
 }
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
@@ -389,3 +392,130 @@ span.linenos.special { color: #50fa7b; background-color: #a6a2c0; padding-left: 
 
 /* bricolage for headings buttons and quotes, atkinson for everything you read */
 .row-title, .entry-title, .btn, .hug-btn, .theme-toggle, button, .quote blockquote, .post-body blockquote { font-family: var(--display); }
+
+
+/* ---------- ghost journal layout (Dec 02026) ----------
+   one quiet column. no sidebar. the top bar, the home intro and the rows */
+.shell { display: block; }
+.topbar { box-sizing: border-box; display: flex; align-items: center; gap: 1.25rem; max-width: var(--width); margin-inline: auto; padding: 1.5rem 1.25rem; }
+.topbar .site-name { font: 600 1.4rem/1 var(--display); color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
+.topbar .navrow { margin-left: auto; }
+.topbar .navrow ul { display: flex; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+.topbar .navrow a { color: var(--dim); font-size: 0.95rem; text-decoration: none; }
+.topbar .navrow a:hover, .topbar .navrow a[aria-current="page"] { color: var(--fg); }
+.topbar .theme-toggle { margin: 0; }
+@media (max-width: 30rem) { .topbar { flex-wrap: wrap; } .topbar .navrow { order: 3; margin-left: 0; width: 100%; } }
+
+.intro { padding: 2.5rem 0 2.5rem; border-bottom: 1px solid var(--line); }
+.intro h1 { margin: 0; font: 400 clamp(2.6rem, 7vw, 3.8rem)/1.05 var(--display); letter-spacing: -0.01em; }
+.intro h1 em { color: var(--pink); }
+.intro .intro-line { margin: 1rem 0 1.75rem; color: var(--dim); font-size: 1.12rem; }
+.intro .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.intro .socials { margin: 0; }
+
+h1, h2, .post-head h1, .sub-card h2 { font-family: var(--display); font-weight: 600; }
+main > h1 { font: 400 clamp(2.2rem, 6vw, 3rem)/1.1 var(--display); margin: 2.5rem 0 1.5rem; }
+
+/* the list: date on the left, the note on the right */
+.rows .row { grid-template-columns: 7.5rem 1fr; gap: 1.5rem; align-items: start; padding: 1.6rem 0; }
+.rows .row time { display: block; padding-top: 0.45rem; color: var(--dim); font: 0.8rem/1.4 var(--mono); letter-spacing: 0.02em; }
+.rows .row-title { font: 600 1.5rem/1.2 var(--display); letter-spacing: -0.005em; }
+.rows .row-desc { margin-top: 0.35rem; }
+@media (max-width: 36rem) { .rows .row { grid-template-columns: 1fr; gap: 0.2rem; } .rows .row time { padding: 0; } }
+
+.writer time, .entry-meta time { font-family: var(--mono); font-size: 0.85em; }
+.site-footer { border-top: 1px solid var(--line); padding-top: 2.5rem; }
+.topbar .navrow, body:not(.home) .topbar .navrow { border: 0; margin: 0 0 0 auto; }
+.topbar .navrow a, .topbar .navrow a:hover, .topbar .navrow a[aria-current="page"] { display: inline; padding: 0; margin: 0; border: 0; border-radius: 0; background: none; font-weight: 400; }
+.topbar .navrow a[aria-current="page"] { color: var(--fg); text-decoration: underline; text-decoration-color: var(--pink); text-underline-offset: 0.35em; }
+.topbar .theme-toggle { position: static; inset: auto; }
+.btn, .hug-btn, .theme-toggle, button { font-family: var(--body); }
+.btn { display: inline-flex; align-items: center; gap: 0.45rem; }
+.btn svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+
+
+/* ---------- look: index (ghost alto). turn on with look: index in _config.yml ---------- */
+.look-index {
+  --bg: light-dark(#ffffff, #161616);
+  --fg: light-dark(#161616, #f4f4f4);
+  --dim: light-dark(#6f6f6f, #a8a8a8);
+  --line: light-dark(#e0e0e0, #393939);
+  --box: light-dark(#f4f4f4, #222);
+  --pink: light-dark(#0f62fe, #78a9ff);
+  --hl: light-dark(#d0e2ff, #002d9c);
+  --focus: light-dark(#0f62fe, #78a9ff);
+  --width: 42rem;
+}
+.look-index .topbar .site-name { font: 600 1rem var(--mono); letter-spacing: 0; }
+.look-index .topbar .navrow a { font-family: var(--mono); font-size: 0.85rem; }
+.look-index .intro { padding: 3rem 0 2.5rem; border: 0; }
+.look-index .intro h1 { display: none; }
+.look-index .intro .intro-line { margin: 0 0 1.5rem; font-size: 1rem; }
+.look-index .intro .btn { min-height: 0; padding: 0; border: 0; background: none; color: var(--dim); font: 400 0.85rem var(--mono); }
+.look-index .intro .btn:hover { color: var(--fg); background: none; }
+.look-index .rows .row { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.55rem 0; border: 0; }
+.look-index .rows .row > div { order: 1; min-width: 0; }
+.look-index .rows .row::after { content: ""; order: 2; flex: 1; min-width: 1rem; border-bottom: 1px dotted var(--line); transform: translateY(-0.3rem); }
+.look-index .rows .row time { order: 3; padding: 0; white-space: nowrap; font-size: 0.82rem; }
+.look-index .rows .row-title { font: 400 0.95rem/1.5 var(--mono); }
+.look-index .rows .row-desc { display: none; }
+.look-index h1, .look-index h2, .look-index .post-head h1, .look-index .sub-card h2 { font-family: var(--body); font-weight: 700; }
+.look-index main > h1 { font: 700 1.6rem/1.2 var(--body); }
+@media (max-width: 36rem) { .look-index .rows .row { flex-direction: column; gap: 0; } .look-index .rows .row::after { display: none; } .look-index .rows .row time { order: 0; } }
+.look-index .topbar .theme-toggle { min-height: 2rem; padding: 0 0.8rem; font: 400 0.8rem var(--mono); }
+.look-index .more { text-align: left; }
+.look-index .more a { font: 400 0.85rem var(--mono); color: var(--dim); }
+
+
+/* look: index runs on jetbrains mono everywhere, ligatures and all.
+   zero gets its dot, italics get the cursive cut */
+.look-index { --body: "JetBrains Mono", ui-monospace, monospace; --display: "JetBrains Mono", ui-monospace, monospace; }
+.look-index body, .look-index { font-feature-settings: "calt" 1, "liga" 1, "zero" 1, "ss02" 1; font-variant-ligatures: contextual common-ligatures; }
+.look-index body { font-size: 1rem; line-height: 1.75; }
+.look-index em, .look-index i, .look-index cite { font-style: italic; }
+.look-index .intro .intro-line { font-size: 0.95rem; }
+
+/* index look: bricolage for headings */
+.look-index {
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+}
+.look-index h1, .look-index h2, .look-index h3:not(.row-title), .look-index .post-head h1, .look-index .sub-card h2, .look-index main > h1, .look-index .topbar .site-name { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; }
+.look-index .topbar .site-name { font-size: 1.3rem; }
+.look-index .topbar .navrow a[aria-current="page"] { color: var(--pink); }
+
+/* index look: tastefully small type that still passes wcag. sizes in rem so browser zoom
+   and text settings still scale everything, line height stays at 1.5 or more */
+.look-index body { font-size: 0.9375rem; line-height: 1.7; }
+.look-index .topbar .navrow a, .look-index .rows .row-title { font-size: 0.875rem; }
+.look-index .rows .row time, .look-index .byline, .look-index .entry-meta, .look-index .footer-copy, .look-index .footer-links a { font-size: 0.8125rem; }
+.look-index .intro .intro-line { font-size: 0.875rem; }
+.look-index main > h1, .look-index .post-head h1 { font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.2; }
+.look-index .post-body h2 { font-size: 1.25rem; }
+.look-index .post-body h3 { font-size: 1.05rem; }
+.look-index .post-body, .look-index .lede { font-size: 0.9375rem; }
+.look-index :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* index look wears the githugs.online palette and font: vercel neutrals, one purple, bricolage.
+   the light purple is a touch deeper than githugs.online's so links pass 4.5:1 on white */
+.look-index {
+  --bg: light-dark(#ffffff, #0a0a0a);
+  --fg: light-dark(#171717, #ededed);
+  --dim: light-dark(#666666, #a1a1a1);
+  --line: light-dark(#eaeaea, #2e2e2e);
+  --line-hover: light-dark(#c9c9c9, #454545);
+  --box: light-dark(#fafafa, #1a1a1a);
+  --pink: light-dark(#7a57f5, #bd93f9);
+  --hl: #bd93f9;
+  --on-hl: #0a0a0a;
+  --focus: light-dark(#d6246e, #ff6fae);
+  --body: "Bricolage Grotesque", system-ui, sans-serif;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+}
+.look-index .topbar .site-name, .look-index .topbar .navrow a, .look-index .rows .row-title, .look-index .intro .btn, .look-index .more a, .look-index .topbar .theme-toggle { font-family: var(--body); }
+.look-index .rows .row-title { font-weight: 600; }
+
+/* hovers: post titles get the purple highlighter swipe with dark text on top,
+   nav links and small links turn purple */
+.look-index .rows .row:is(:hover, :focus-visible) .row-title { color: var(--on-hl); }
+.look-index .topbar .navrow a:is(:hover, :focus-visible), .look-index .more a:is(:hover, :focus-visible), .look-index .intro .btn:is(:hover, :focus-visible) { color: var(--pink); }
+.look-index .topbar .site-name:is(:hover, :focus-visible) { color: var(--pink); }
