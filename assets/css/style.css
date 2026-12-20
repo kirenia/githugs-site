@@ -541,3 +541,23 @@ body.look-index {
 @media (max-width: 40rem) {
   .look-index :is(.post-body, .lede, .row-title, .row-desc, table) { font-size: var(--fs-base); }
 }
+
+/* polish pass */
+/* 1. intro sits closer to the header */
+.look-index .intro { padding: 1rem 0 2rem; }
+/* 2. tighter post list */
+.look-index .rows .row { padding: 0.3rem 0; }
+/* 3. titles and footer line up with the intro edge */
+.look-index .rows .row-title { margin: 0 0 0 -0.15em; padding: 0 0.15em; }
+.look-index .site-footer { border-top: 0; padding-top: 0; }
+.look-index .site-footer::before { content: ""; display: block; border-top: 1px solid var(--line); margin-bottom: 2.5rem; }
+/* 4. footer links in plain case like the top nav */
+.look-index .footer-links a { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--dim); }
+.look-index .footer-links a:is(:hover, :focus-visible) { color: var(--pink); }
+/* 5. quote without the box, just the purple mark */
+.look-index .footer-quote { background: none; border-radius: 0; padding: 0 0 0 2.25rem; }
+.look-index .footer-quote::before { left: 0; top: -0.1rem; font-size: 2.5rem; }
+/* 6. rss icon gap and matching webring links */
+.look-index .intro .btn svg { margin: 0; }
+.look-index .webring a { text-decoration: none; color: var(--dim); }
+.look-index .webring a:is(:hover, :focus-visible) { color: var(--pink); }
