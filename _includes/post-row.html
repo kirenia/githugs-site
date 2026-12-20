@@ -1,7 +1,8 @@
 <li>
   <a class="row" href="{{ include.post.url | relative_url }}">
-    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%d.%m.0%Y" }}</time>
-    <div>
+    {% if include.post.image %}<img class="row-img" src="{{ include.post.image | relative_url }}" alt="" loading="lazy" decoding="async">{% endif %}
+    <div class="row-cap">
+      <span class="row-meta"><time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%d.%m.0%Y" }}</time>{% if include.post.tags.first %}<span class="row-tag">#{{ include.post.tags.first }}</span>{% endif %}</span>
       <h3 class="row-title">{{ include.post.title | escape }}</h3>
       {% if include.post.description %}<p class="row-desc">{{ include.post.description | escape }}</p>{% endif %}
     </div>
