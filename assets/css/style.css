@@ -519,3 +519,25 @@ main > h1 { font: 400 clamp(2.2rem, 6vw, 3rem)/1.1 var(--display); margin: 2.5re
 .look-index .rows .row:is(:hover, :focus-visible) .row-title { color: var(--on-hl); }
 .look-index .topbar .navrow a:is(:hover, :focus-visible), .look-index .more a:is(:hover, :focus-visible), .look-index .intro .btn:is(:hover, :focus-visible) { color: var(--pink); }
 .look-index .topbar .site-name:is(:hover, :focus-visible) { color: var(--pink); }
+
+/* one type scale for the whole site. five sizes, nothing else:
+   small for meta, base for reading, then h3, h2, h1 */
+body.look-index {
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-h3: 1.0625rem;
+  --fs-h2: 1.25rem;
+  --fs-h1: clamp(1.5rem, 4vw, 2rem);
+  font-size: var(--fs-base);
+  line-height: 1.7;
+}
+.look-index :is(.post-body, .lede, .row-title, .row-desc, .intro .intro-line, .topbar .navrow a, .topbar .theme-toggle, .writer, .toc, .rss-new, .thanks, table, .post-body blockquote, .quote blockquote, .footer-quote, .tagline, .intro .btn, .btn, .more a, .sub-card p) { font-size: var(--fs-base); }
+.look-index :is(time, .row time, .byline, .entry-meta, .tag, .tags a, .label, .note-label, .toc-label, figcaption, .yr, .by, .line-note, summary small, .site-footer, .footer-copy, .footer-links a, .footer-quote-by, .rss-copy .btn, .shelf-count, .writer time, .entry-meta time) { font-size: var(--fs-sm); }
+.look-index :is(h3, .post-body h3) { font-size: var(--fs-h3); }
+.look-index :is(h2, .post-body h2, .sub-card h2, .feature h2) { font-size: var(--fs-h2); }
+.look-index :is(h1, main > h1, .post-head h1) { font-size: var(--fs-h1); line-height: 1.2; }
+.look-index .topbar .site-name { font-size: var(--fs-h2); }
+.look-index :is(code, pre) { font-size: 0.875em; }
+@media (max-width: 40rem) {
+  .look-index :is(.post-body, .lede, .row-title, .row-desc, table) { font-size: var(--fs-base); }
+}
