@@ -780,3 +780,6 @@ body.look-index .site-footer .socials { display: flex; justify-content: center; 
 body.look-index .site-footer .social { display: inline-flex; padding: 0.4rem; color: var(--dim); border-radius: 8px; transition: color 0.2s; }
 body.look-index .site-footer .social svg { width: 1.375rem; height: 1.375rem; fill: currentColor; }
 body.look-index .site-footer .social:is(:hover, :focus-visible) { color: var(--pink); background: none; }
+
+/* footer and webring links just turn purple, no highlighter */
+.look-index :is(.footer-links, .webring) a { background: none; }
