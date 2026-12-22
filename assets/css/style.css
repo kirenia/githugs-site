@@ -783,3 +783,13 @@ body.look-index .site-footer .social:is(:hover, :focus-visible) { color: var(--p
 
 /* footer and webring links just turn purple, no highlighter */
 .look-index :is(.footer-links, .webring) a { background: none; }
+
+/* now page */
+.now-when { margin-top: 0; color: var(--dim); font-size: .875rem; }
+.now-book { display: flex; gap: 1.25rem; align-items: center; margin: 1.5rem 0; }
+.now-book h2 { margin: 0; }
+.now-book p { margin: .25rem 0 0; }
+.now-cover { flex: none; width: 5.5rem; aspect-ratio: 2 / 3; object-fit: cover; border-radius: .375rem; }
+.now-list { display: grid; grid-template-columns: 6rem 1fr; gap: .75rem 1rem; margin: 0; }
+.now-list dt { font-weight: 700; }
+.now-list dd { margin: 0; }
