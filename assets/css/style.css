@@ -793,3 +793,29 @@ body.look-index .site-footer .social:is(:hover, :focus-visible) { color: var(--p
 .now-list { display: grid; grid-template-columns: 6rem 1fr; gap: .75rem 1rem; margin: 0; }
 .now-list dt { font-weight: 700; }
 .now-list dd { margin: 0; }
+
+/* jack in. same button as my links page, css picks which half shows */
+body.look-index .topbar .theme-toggle {
+  position: relative;
+  min-height: 2rem;
+  padding: 0 0.7rem;
+  border: 1.5px solid light-dark(#0a0a0a, #d4ff00);
+  background: light-dark(#d4ff00, #0a0a0a);
+  color: light-dark(#0a0a0a, #d4ff00);
+  font: 600 0.875rem/1 var(--display);
+  transition: transform 0.15s;
+}
+body.look-index .topbar .theme-toggle:hover { transform: rotate(-3deg); }
+body.look-index .topbar .theme-toggle:active { transform: scale(0.96); }
+/* small to look at and still easy to tap */
+.theme-toggle::after { content: ""; position: absolute; inset: -0.5rem; }
+.theme-toggle > span { display: flex; align-items: center; gap: 0.3rem; }
+.theme-toggle svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
+.theme-toggle .jack-out, [data-theme="dark"] .theme-toggle .jack-in { display: none; }
+[data-theme="dark"] .theme-toggle .jack-out { display: flex; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-toggle .jack-in { display: none; }
+  :root:not([data-theme]) .theme-toggle .jack-out { display: flex; }
+}
+/* over on the right on phones too */
+@media (max-width: 40rem) { body.look-index .topbar .theme-toggle { margin-left: auto; } }

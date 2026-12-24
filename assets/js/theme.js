@@ -23,26 +23,12 @@
   document.addEventListener("DOMContentLoaded", function () {
     var btn = document.getElementById("theme-toggle");
 
-    function label() {
-      var on = current() === "dark";
-      btn.textContent = on ? "jack out" : "jack in";
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-    }
-    label();
-
-    // if nobody picked a theme the label follows the system too
-    var dark = matchMedia("(prefers-color-scheme: dark)");
-    if (dark.addEventListener) dark.addEventListener("change", function () {
-      if (!root.getAttribute("data-theme")) label();
-    });
-
     btn.addEventListener("click", function () {
       var next = current() === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       try {
         localStorage.setItem("theme", next);
       } catch (e) {}
-      label();
     });
   });
 })();
